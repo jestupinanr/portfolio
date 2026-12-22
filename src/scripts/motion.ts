@@ -77,6 +77,63 @@ function initAbout() {
   return () => p.removeAttribute('data-armed');
 }
 
+function initWork() {
+  // Pinned horizontal rail: the section sticks while vertical scroll slides the cards sideways.
+  // Phones keep a swipeable scroll-snap row (CSS default), as does reduced motion.
+  const rail = document.querySelector<HTMLElement>('[data-rail]');
+  const pin = document.querySelector<HTMLElement>('[data-rail-pin]');
+  const track = document.querySelector<HTMLElement>('[data-rail-track]');
+  if (!rail || !pin || !track) return;
+  const bar = document.querySelector<HTMLElement>('[data-rail-bar]');
+  const count = document.querySelector<HTMLElement>('[data-rail-count]');
+  const cards = Array.from(track.querySelectorAll<HTMLElement>('.rcard'));
+  const pars = cards.map((c) => c.querySelector<HTMLElement>('[data-par]'));
+  const n = Math.max(1, cards.length); // the GitHub end card is not counted
+  let dist = 0;
+  let centers: number[] = [];
+
+  rail.setAttribute('data-pinned', '');
+  const measure = () => {
+    rail.style.height = '';
+    track.style.transform = 'none';
+    dist = Math.max(0, track.scrollWidth - pin.clientWidth);
+    rail.style.height = `${pin.offsetHeight + dist}px`;
+    const left = track.getBoundingClientRect().left;
+    centers = cards.map((c) => c.getBoundingClientRect().left - left + c.offsetWidth / 2);
+  };
+  const paint = (p: number) => {
+    gsap.set(track, { x: -p * dist });
+    if (bar) bar.style.transform = `scaleX(${p.toFixed(3)})`;
+    if (count) count.textContent = `${Math.min(n, Math.round(p * (n - 1)) + 1)} / ${n}`;
+    const vw = window.innerWidth;
+    pars.forEach((el, i) => {
+      if (!el) return;
+      const off = (centers[i] - p * dist - vw / 2) / vw;
+      el.style.transform = `translate3d(${(-off * 36).toFixed(1)}px, 0, 0) scale(1.12)`;
+    });
+  };
+
+  measure();
+  const st = ScrollTrigger.create({
+    trigger: rail,
+    start: 'top 16px',
+    end: () => `+=${dist}`,
+    invalidateOnRefresh: true,
+    onRefreshInit: measure,
+    onRefresh: (self) => paint(self.progress),
+    onUpdate: (self) => paint(self.progress),
+  });
+  paint(0);
+
+  return () => {
+    st.kill();
+    rail.removeAttribute('data-pinned');
+    rail.style.height = '';
+    gsap.set(track, { clearProps: 'transform' });
+    pars.forEach((el) => el?.style.removeProperty('transform'));
+  };
+}
+
 function showStill() {
   // Reduced motion: static collage, the three phrases stacked, nothing moves.
   document.querySelector('[data-hero-phrases]')?.setAttribute('data-still', '');
@@ -88,5 +145,6 @@ export function initMotion() {
     initHero();
     return initAbout();
   });
+  mm.add('(prefers-reduced-motion: no-preference) and (min-width: 721px)', initWork);
   mm.add('(prefers-reduced-motion: reduce)', showStill);
 }
