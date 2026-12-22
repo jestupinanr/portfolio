@@ -1,0 +1,130 @@
+---
+import Panel from '../shell/Panel.astro';
+
+// Manifesto copy is final (v3 reference). Words darken one by one on scroll;
+// amber tags (decorative, aria-hidden) are pinned to key words.
+type Tagged = { w: string; tag: string };
+const segments: (string | Tagged)[] = [
+  'Six years building production web apps. I take features from the database to the',
+  { w: 'interface,', tag: 'React · Next.js' },
+  'test them, ship them through',
+  { w: 'CI/CD', tag: 'GitHub Actions' },
+  'and keep them',
+  { w: 'fast.', tag: 'Lighthouse 32 → 84' },
+  'I',
+  { w: 'mentor', tag: 'Onboarding' },
+  'teammates, and I build things the next developer can understand.',
+];
+const words: Tagged[] = segments.flatMap((s) =>
+  typeof s === 'string' ? s.split(' ').map((w) => ({ w, tag: '' })) : [s],
+);
+const facts = [
+  { k: 'Based in', v: 'Bogotá, Colombia · Remote' },
+  { k: 'Languages', v: 'Spanish · English (B2)' },
+  { k: 'Education', v: 'Software Engineering, Fundación Universitaria Compensar' },
+];
+---
+
+<Panel id="about" tone="paper" label="About">
+  <div class="inner">
+    <p class="manifesto" data-manifesto>
+      {words.map((x, i) => (
+        <>
+          <span class="w" data-w>
+            {x.w}
+            {x.tag && <span class="tag" aria-hidden="true">{x.tag}</span>}
+          </span>
+          {i < words.length - 1 && ' '}
+        </>
+      ))}
+    </p>
+    <dl class="facts">
+      {facts.map((f) => (
+        <div>
+          <dt>{f.k}</dt>
+          <dd>{f.v}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</Panel>
+
+<style>
+  .inner {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: calc(var(--section-y) + 8px) var(--section-x);
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    /* "on" = fully inked word, "off" = word not yet reached by the scroll */
+    --word-on: var(--on-paper);
+    --word-off: color-mix(in srgb, var(--on-paper) 30%, var(--paper));
+  }
+  .manifesto {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.875rem, 3.6vw, 3.25rem);
+    line-height: 1.5;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  .w {
+    position: relative;
+    color: var(--word-on);
+    transition: color 220ms var(--ease-out);
+  }
+  /* Armed by motion.ts; without JS or with reduced motion every word stays inked */
+  [data-armed] .w:not(.is-on) {
+    color: var(--word-off);
+  }
+  .tag {
+    position: absolute;
+    left: 50%;
+    top: -18px;
+    transform: translateX(-50%) rotate(-4deg);
+    white-space: nowrap;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--amber-500);
+    color: var(--ink-700);
+    font: 600 0.75rem / 1.4 var(--font-body);
+    letter-spacing: 0;
+  }
+  .facts {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 48px;
+    padding-top: 24px;
+    border-top: 1.5px solid var(--on-paper);
+    font-size: 0.9375rem;
+  }
+  .facts div {
+    display: flex;
+    gap: 0.4em;
+    flex-wrap: wrap;
+  }
+  dt {
+    color: var(--on-paper-muted);
+  }
+  dd {
+    margin: 0;
+  }
+  @media (max-width: 720px) {
+    .inner {
+      padding: 96px 20px;
+      gap: 40px;
+    }
+    /* Pinned tags would collide and clip at phone widths: let them flow inline after the word */
+    .tag {
+      position: static;
+      display: inline-block;
+      transform: rotate(-4deg);
+      margin: 0 2px 0 6px;
+      vertical-align: middle;
+      font-size: 0.6875rem;
+      padding: 2px 8px;
+    }
+  }
+</style>

@@ -55,6 +55,28 @@ function initHero() {
   }
 }
 
+function initAbout() {
+  // Manifesto words ink in one by one as the paragraph scrolls through the viewport
+  const p = document.querySelector<HTMLElement>('[data-manifesto]');
+  if (!p) return;
+  const words = Array.from(p.querySelectorAll<HTMLElement>('[data-w]'));
+  let last = -1;
+  p.setAttribute('data-armed', '');
+  ScrollTrigger.create({
+    trigger: p,
+    start: 'top 80%',
+    end: 'bottom 55%',
+    invalidateOnRefresh: true,
+    onUpdate: (self) => {
+      const k = Math.round(self.progress * words.length);
+      if (k === last) return;
+      last = k;
+      words.forEach((w, i) => w.classList.toggle('is-on', i < k));
+    },
+  });
+  return () => p.removeAttribute('data-armed');
+}
+
 function showStill() {
   // Reduced motion: static collage, the three phrases stacked, nothing moves.
   document.querySelector('[data-hero-phrases]')?.setAttribute('data-still', '');
@@ -64,6 +86,7 @@ export function initMotion() {
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     initHero();
+    return initAbout();
   });
   mm.add('(prefers-reduced-motion: reduce)', showStill);
 }
