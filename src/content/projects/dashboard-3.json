@@ -1,0 +1,135 @@
+{
+  "title": "Dashboard 3.0",
+  "order": 0,
+  "lede": "Rebuilding a slow, disorganized client dashboard in Next.js, ready for its redesign.",
+  "meta": [
+    {
+      "label": "Company",
+      "value": "Unico · identity verification"
+    },
+    {
+      "label": "Role",
+      "value": "Frontend Engineer"
+    },
+    {
+      "label": "When",
+      "value": "2024 – 2025"
+    },
+    {
+      "label": "Team",
+      "value": "2 engineers · I built ~80–90%"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Next.js",
+      "icon": "siNextdotjs"
+    },
+    {
+      "name": "React",
+      "icon": "siReact"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "siTypescript"
+    },
+    {
+      "name": "Zod",
+      "icon": "siZod"
+    },
+    {
+      "name": "SSR"
+    }
+  ],
+  "cardStack": [
+    {
+      "name": "Next.js",
+      "icon": "siNextdotjs"
+    },
+    {
+      "name": "React",
+      "icon": "siReact"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "siTypescript"
+    }
+  ],
+  "stacks": [
+    "front",
+    "tool"
+  ],
+  "card": {
+    "badge": "Private · Unico",
+    "blurb": "Client dashboard for Mexico migrated from React to Next.js.",
+    "alt": "Dashboard 3.0 validation summary",
+    "metric": {
+      "value": "32 → 84",
+      "label": "Lighthouse performance, desktop (33 → 88 mobile)"
+    }
+  },
+  "cover": {
+    "caption": "Dashboard 3.0 home: the validation summary.",
+    "image": "../../assets/projects/dashboard-3.webp",
+    "alt": "Dashboard 3.0 validation summary"
+  },
+  "result": {
+    "kind": "bars",
+    "subtitle": "Lighthouse scores, before → after the migration",
+    "bars": [
+      {
+        "label": "Performance · desktop",
+        "from": 32.0,
+        "to": 84.0
+      },
+      {
+        "label": "Performance · mobile",
+        "from": 33.0,
+        "to": 88.0
+      },
+      {
+        "label": "Best Practices",
+        "from": 75.0,
+        "to": 96.0
+      }
+    ]
+  },
+  "problem": [
+    "The old dashboard was disorganized, slow to load and scored very low on Lighthouse performance.",
+    "A redesign of the dashboard was already planned, so instead of patching the old React app the team moved to a new framework, to take advantage of server rendering and start the redesign on a cleaner base."
+  ],
+  "builtTitle": "What I built",
+  "built": [
+    {
+      "title": "All 12 screens in Next.js",
+      "text": "Migrated the whole dashboard from React to Next.js with one teammate. I built about 80–90% of the implementation."
+    },
+    {
+      "title": "Made it fast",
+      "text": "Server-side rendering, optimized images, lazy loading for heavy parts and caching. Together they took performance from 32 to 84 on desktop."
+    },
+    {
+      "title": "Validation with Zod",
+      "text": "Schemas that match the objects the backend sends and expects, so wrong data is caught before it reaches a screen or the API."
+    },
+    {
+      "title": "Better screens with UX",
+      "text": "Worked with the UX designer to add missing information and fields, such as the verification summary screen."
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Next.js for structure and server rendering",
+      "text": "Next.js gave the project clear folder conventions, so every screen, component and data call has an obvious place. Server-side rendering sends pages ready to show instead of building them in the browser."
+    },
+    {
+      "title": "Fetch data on the server whenever possible",
+      "text": "Most requests run on the server, close to the API. That uses the full potential of SSR, and the page no longer depends on the speed of the user's internet connection."
+    },
+    {
+      "title": "Zod schemas that mirror the backend",
+      "text": "Validations use the same objects the backend sends and receives, so the frontend and the API always agree on the shape of the data, and changes are easy to trace."
+    }
+  ],
+  "next": "client-portal-brazil"
+}

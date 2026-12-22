@@ -1,0 +1,117 @@
+{
+  "title": "TRUF",
+  "order": 4,
+  "lede": "An e-commerce store for pet products, with online payments.",
+  "meta": [
+    {
+      "label": "Company",
+      "value": "Antpack · client project"
+    },
+    {
+      "label": "Role",
+      "value": "Software Developer"
+    },
+    {
+      "label": "When",
+      "value": "[YEAR] · Antpack 2022 – 2024"
+    },
+    {
+      "label": "Team",
+      "value": "[Team size and your part]"
+    }
+  ],
+  "stack": [
+    {
+      "name": "React",
+      "icon": "siReact"
+    },
+    {
+      "name": "Node.js",
+      "icon": "siNodedotjs"
+    },
+    {
+      "name": "Stripe",
+      "icon": "siStripe"
+    },
+    {
+      "name": "Framer Motion",
+      "icon": "siFramer"
+    },
+    {
+      "name": "AWS"
+    }
+  ],
+  "cardStack": [
+    {
+      "name": "React",
+      "icon": "siReact"
+    },
+    {
+      "name": "Node.js",
+      "icon": "siNodedotjs"
+    },
+    {
+      "name": "Stripe",
+      "icon": "siStripe"
+    },
+    {
+      "name": "AWS"
+    }
+  ],
+  "stacks": [
+    "front",
+    "back",
+    "data"
+  ],
+  "card": {
+    "blurb": "E-commerce store for pet products with a payment gateway. [ONE-LINE RESULT]",
+    "alt": "TRUF store home page"
+  },
+  "cover": {
+    "caption": "The live site has changed since I left the project.",
+    "image": "../../assets/projects/truf.webp",
+    "alt": "TRUF store home page"
+  },
+  "result": {
+    "kind": "text",
+    "text": "[ONE-LINE RESULT, e.g. what the store made possible for the client.]"
+  },
+  "problem": [
+    "[One sentence: what the client or team needed, and what made it hard.]",
+    "[2–3 sentences: who used it, what wasn't working before, and why it mattered to the business.]"
+  ],
+  "builtTitle": "What I built",
+  "built": [
+    {
+      "title": "Payments with Stripe",
+      "text": "Integrated Stripe as the store’s payment gateway."
+    },
+    {
+      "title": "Motion with Framer Motion",
+      "text": "Scroll animations, loading icons and button interactions across the store."
+    },
+    {
+      "title": "[Another part you built]",
+      "text": "[e.g. product management or content editing, if it was this store]"
+    },
+    {
+      "title": "[Another part you built]",
+      "text": "[Detail]"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    },
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    },
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    }
+  ],
+  "next": "truf-admin"
+}

@@ -1,0 +1,92 @@
+{
+  "title": "AI Social Replies",
+  "order": 9,
+  "lede": "An internal tool that answers social media messages with AI, in the brand’s own tone.",
+  "meta": [
+    {
+      "label": "Company",
+      "value": "Antpack · internal project"
+    },
+    {
+      "label": "Role",
+      "value": "Project lead"
+    },
+    {
+      "label": "When",
+      "value": "[YEAR]"
+    },
+    {
+      "label": "Team",
+      "value": "[Team size]"
+    }
+  ],
+  "stack": [
+    {
+      "name": "OpenAI API"
+    },
+    {
+      "name": "[Stack]"
+    }
+  ],
+  "cardStack": [
+    {
+      "name": "OpenAI API"
+    }
+  ],
+  "stacks": [
+    "front",
+    "back"
+  ],
+  "card": {
+    "badge": "Antpack · internal",
+    "blurb": "Internal tool that answers social media messages with AI. I led it; it was almost finished when I left.",
+    "alt": "Account picker of the AI replies dashboard"
+  },
+  "cover": {
+    "caption": "The dashboard’s account picker.",
+    "image": "../../assets/projects/ai-social-replies.webp",
+    "alt": "Account picker of the AI replies dashboard"
+  },
+  "result": {
+    "kind": "text",
+    "text": "Almost finished when I left Antpack. The launch was postponed, so it never went live."
+  },
+  "problem": [
+    "[One sentence: what the client or team needed, and what made it hard.]",
+    "[2–3 sentences: who used it, what wasn't working before, and why it mattered to the business.]"
+  ],
+  "builtTitle": "What I built",
+  "built": [
+    {
+      "title": "Led the project",
+      "text": "I led this internal project from the first idea to an almost finished product."
+    },
+    {
+      "title": "AI replies with the OpenAI API",
+      "text": "I connected the OpenAI API myself to read incoming social media messages and send the replies."
+    },
+    {
+      "title": "An internal dashboard",
+      "text": "A dashboard with the brand’s tone, audience satisfaction and the messages answered automatically."
+    },
+    {
+      "title": "[Another part you built]",
+      "text": "[Detail]"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    },
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    },
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    }
+  ],
+  "next": "dashboard-3"
+}

@@ -1,0 +1,90 @@
+{
+  "title": "Biomedical Endowment",
+  "order": 3,
+  "lede": "A website for a Colombian biomedical equipment company.",
+  "meta": [
+    {
+      "label": "Client",
+      "value": "Biomedical Endowment"
+    },
+    {
+      "label": "Role",
+      "value": "Freelance developer"
+    },
+    {
+      "label": "When",
+      "value": "[YEAR]"
+    },
+    {
+      "label": "Team",
+      "value": "[Solo / team size]"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Next.js",
+      "icon": "siNextdotjs"
+    }
+  ],
+  "cardStack": [
+    {
+      "name": "Next.js",
+      "icon": "siNextdotjs"
+    }
+  ],
+  "stacks": [
+    "front"
+  ],
+  "card": {
+    "badge": "Freelance",
+    "blurb": "Website for a Colombian biomedical equipment company: services, products, maintenance software and contact.",
+    "alt": "Biomedical Endowment home page"
+  },
+  "cover": {
+    "caption": "Live at bioendowment.com.",
+    "image": "../../assets/projects/biomedical-endowment.webp",
+    "alt": "Biomedical Endowment home page"
+  },
+  "result": {
+    "kind": "text",
+    "text": "[ONE-LINE RESULT, e.g. what the site now lets the company or its clients do.]"
+  },
+  "problem": [
+    "[One sentence: what the client or team needed, and what made it hard.]",
+    "[2–3 sentences: who used it, what wasn't working before, and why it mattered to the business.]"
+  ],
+  "builtTitle": "What I built",
+  "built": [
+    {
+      "title": "Services, products and contact",
+      "text": "Pages for the company’s services and products, its maintenance software, and a contact section."
+    },
+    {
+      "title": "Built with Next.js",
+      "text": "[How you used Next.js here: rendering, routing, images, SEO…]"
+    },
+    {
+      "title": "[Another part you built]",
+      "text": "[Detail]"
+    },
+    {
+      "title": "[Another part you built]",
+      "text": "[Detail]"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    },
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    },
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    }
+  ],
+  "next": "truf"
+}
