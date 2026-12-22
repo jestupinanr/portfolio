@@ -1,0 +1,198 @@
+---
+import { getCollection } from 'astro:content';
+import Panel from '../shell/Panel.astro';
+import WorkCard from './WorkCard.astro';
+import { contact } from '../../data/profile';
+import { stackCards } from '../../data/stack';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Panel id="projects" tone="surface-2" label="Selected work">
+  <div class="rail" data-rail>
+    <div class="pin" data-rail-pin>
+      <div class="head">
+        <h2>Selected work</h2>
+        <div class="tools">
+          <button class="clear" type="button" data-stack-clear>
+            {stackCards.map((c) => <span class={`clear__label clear__label--${c.key}`}>Showing {c.title} · clear</span>)}
+          </button>
+          <span class="meter" data-rail-meter aria-hidden="true">
+            <span data-rail-count>1 / {projects.length}</span>
+            <span class="meter__track"><span data-rail-bar></span></span>
+          </span>
+        </div>
+      </div>
+      <div class="track" data-rail-track>
+        {projects.map((p) => <WorkCard project={p} />)}
+        <a class="more" href={contact.github} target="_blank" rel="noopener noreferrer">
+          <span class="more__title">More code on GitHub</span>
+          <span class="more__link">
+            github.com/jestupinanr
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7" /><path d="M8 7h9v9" /></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</Panel>
+
+<style>
+  /* Default (phones, reduced motion, no JS): a swipeable row with scroll-snap */
+  .rail {
+    position: relative;
+  }
+  .pin {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    padding: 120px 0 96px;
+    box-sizing: border-box;
+  }
+  .head {
+    width: 100%;
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px 32px;
+  }
+  h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+    font-weight: 700;
+    color: var(--text-strong);
+  }
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .meter {
+    display: none;
+    align-items: center;
+    gap: 14px;
+    font-size: var(--text-label);
+    font-weight: 600;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .meter__track {
+    display: block;
+    width: 160px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--surface-4);
+    overflow: hidden;
+  }
+  .meter__track > :global(span) {
+    display: block;
+    height: 3px;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+  .track {
+    display: flex;
+    gap: 24px;
+    align-items: stretch;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 4px max(24px, calc((100% - 1192px) / 2)) 16px;
+  }
+  /* Pinned mode: motion.ts adds [data-pinned] on desktop without reduced motion */
+  .rail[data-pinned] .pin {
+    position: sticky;
+    top: var(--panel-gap);
+    height: min(780px, calc(100svh - 32px));
+    justify-content: center;
+    padding: 56px 0 40px;
+    border-radius: var(--panel-radius);
+    overflow: hidden;
+  }
+  .rail[data-pinned] .track {
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-bottom: 4px;
+    will-change: transform;
+  }
+  .rail[data-pinned] .meter {
+    display: flex;
+  }
+
+  /* Stack filter: projects that do not use the picked stack dim (state set by Stack cards) */
+  .clear {
+    display: none;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--on-accent);
+    font: 600 var(--text-label) / 1 var(--font-body);
+    cursor: pointer;
+  }
+  .clear__label {
+    display: none;
+  }
+  :global(html[data-stack='front']) .clear { display: inline-flex; align-items: center; }
+  :global(html[data-stack='front']) .clear__label--front { display: inline; }
+  :global(html[data-stack='front'] .track .rcard:not([data-stacks~='front'])) { opacity: 0.28; }
+  :global(html[data-stack='back']) .clear { display: inline-flex; align-items: center; }
+  :global(html[data-stack='back']) .clear__label--back { display: inline; }
+  :global(html[data-stack='back'] .track .rcard:not([data-stacks~='back'])) { opacity: 0.28; }
+  :global(html[data-stack='data']) .clear { display: inline-flex; align-items: center; }
+  :global(html[data-stack='data']) .clear__label--data { display: inline; }
+  :global(html[data-stack='data'] .track .rcard:not([data-stacks~='data'])) { opacity: 0.28; }
+  :global(html[data-stack='tool']) .clear { display: inline-flex; align-items: center; }
+  :global(html[data-stack='tool']) .clear__label--tool { display: inline; }
+  :global(html[data-stack='tool'] .track .rcard:not([data-stacks~='tool'])) { opacity: 0.28; }
+
+  .more {
+    flex: none;
+    width: 320px;
+    scroll-snap-align: start;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 28px;
+    text-decoration: none;
+    color: var(--text-strong);
+    border: 1.5px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    transition: border-color 200ms ease;
+  }
+  .more__title {
+    font-family: var(--font-display);
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .more__link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .more:hover {
+      border-color: var(--accent);
+    }
+  }
+  @media (max-width: 720px) {
+    .pin {
+      padding: 96px 0 72px;
+    }
+  }
+</style>

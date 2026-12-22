@@ -12,6 +12,7 @@ export function setStack(key: StackKey | null) {
 }
 
 export function initStack() {
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-stack-clear]')) b.addEventListener('click', () => setStack(null));
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-stack-pick]'));
   if (!buttons.length) return;
   const paint = () => {
