@@ -23,10 +23,37 @@ export default {
       'nav': 'rgb(var(--c-nav) / <alpha-value>)',
       'nav-item': 'rgb(var(--c-nav-item) / <alpha-value>)',
       'secondary': '#FFAB00',
+      // v3 semantic tokens (src/styles/tokens.css). Prefer these in new components.
+      'ground': 'var(--ground)',
+      'surface': 'var(--surface)',
+      'surface-2': 'var(--surface-2)',
+      'surface-3': 'var(--surface-3)',
+      'surface-4': 'var(--surface-4)',
+      'paper': 'var(--paper)',
+      'on-paper': 'var(--on-paper)',
+      'ink': 'var(--text)',
+      'ink-strong': 'var(--text-strong)',
+      'ink-muted': 'var(--text-muted)',
+      'ink-subtle': 'var(--text-subtle)',
+      'line': 'var(--border)',
+      'accent': 'var(--accent)',
+      'accent-hover': 'var(--accent-hover)',
+      'accent-text': 'var(--accent-text)',
+      'on-accent': 'var(--on-accent)',
+      'available': 'var(--available)',
       'white': '#FFFFFF',
       'green': '#39CB36'
     },
 		extend: {
+      fontFamily: {
+        display: 'var(--font-display)',
+        body: 'var(--font-body)',
+        accent: 'var(--font-accent)',
+      },
+      transitionTimingFunction: {
+        'out-soft': 'var(--ease-out)',
+        'out-expo': 'var(--ease-out-expo)',
+      },
       keyframes: {
         blob: {
           "0%": {
