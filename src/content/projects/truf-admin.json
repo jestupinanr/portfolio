@@ -1,6 +1,6 @@
 {
   "title": "TRUF Admin",
-  "order": 5,
+  "order": 6,
   "lede": "The admin panel behind the TRUF store: products, subscriptions and accounts.",
   "meta": [
     {

@@ -1,6 +1,6 @@
 {
   "title": "Documents SDK",
-  "order": 2,
+  "order": 3,
   "lede": "The SDK Unico’s clients use to capture identity documents. I didn’t build it from scratch: I made it faster, steadier and available in more places.",
   "meta": [
     {
