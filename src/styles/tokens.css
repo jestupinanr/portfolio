@@ -1,0 +1,160 @@
+/*
+  Design tokens, v3 redesign. Components use ONLY these (never raw hex).
+  Layer 1: palette (raw values, theme-independent)
+  Layer 2: semantic roles (change per theme)
+  Layer 3: type, space, shape, motion (theme-independent)
+  Legacy --c-* tokens in Layout.astro stay until the old components are replaced.
+*/
+
+:root {
+  /* ---- Palette ---- */
+  --amber-500: #ffab00;
+  --amber-400: #ffc54d; /* hover */
+  --amber-ink: #7a4f00; /* amber readable as text on paper, 6.3:1 */
+  --green-500: #39cb36; /* available */
+
+  --ink-900: #141417;
+  --ink-800: #1a1a1f;
+  --ink-700: #212128;
+  --ink-600: #2a2a31;
+  --ink-500: #34353a;
+
+  --gray-100: #d9d9d9;
+  --gray-300: #bdbdbd;
+  --gray-500: #8a8a8a;
+  --gray-700: #5e5e5e;
+
+  --paper-50: #f4f1ea;
+  --paper-100: #e6e1d6;
+  --paper-200: #d8d2c4;
+
+  /* ---- Type families ---- */
+  --font-display: 'Space Grotesk', 'Poppins', system-ui, sans-serif;
+  --font-body: 'Poppins', system-ui, sans-serif;
+  --font-accent: 'Instrument Serif', Georgia, serif; /* single accent word per hero phrase only */
+
+  /* ---- Type scale: 6 roles. Display <= 6rem except the footer name and contact wordmark ---- */
+  --text-display: clamp(2.5rem, 4.6vw, 4rem);
+  --text-display-xl: clamp(5.5rem, 16.5vw, 15.6rem); /* footer name, "Let's talk." only */
+  --text-h2: clamp(2rem, 4vw, 3.25rem);
+  --text-h3: clamp(1.25rem, 1.8vw, 1.625rem);
+  --text-body: 1rem;
+  --text-body-lg: 1.125rem;
+  --text-label: 0.875rem;
+  --text-meta: 0.8125rem;
+
+  --leading-tight: 1.05;
+  --leading-heading: 1.15;
+  --leading-body: 1.65;
+  --tracking-display: -0.02em;
+  --tracking-label: 0.02em;
+
+  /* ---- Space & layout ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 5rem;
+  --section-y: 160px;
+  --section-x: 48px;
+  --content-max: 1240px;
+  --measure: 68ch;
+
+  /* ---- Shape ---- */
+  --panel-gap: 16px;
+  --panel-radius: 28px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+  --focus-ring: 2px solid var(--accent);
+  --focus-offset: 3px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* default UI */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); /* entrances, panels, words */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* stroke draw */
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1); /* preloader curtain */
+  --dur-fast: 160ms;
+  --dur-ui: 220ms;
+  --dur-accordion: 260ms;
+  --dur-panel: 560ms;
+  --dur-hero: 700ms;
+  --dur-curtain: 1350ms;
+}
+
+/* ---- Semantic roles: dark (default) ---- */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: var(--ink-900);
+  --surface: var(--ink-800);
+  --surface-2: var(--ink-700);
+  --surface-3: var(--ink-600);
+  --surface-4: var(--ink-500);
+  --paper: var(--paper-50); /* problem panel and other inverted panels */
+  --on-paper: var(--ink-700);
+  --on-paper-muted: #4a4a52;
+
+  --text: var(--gray-100);
+  --text-strong: #ffffff;
+  --text-muted: var(--gray-300);
+  --text-subtle: var(--gray-500); /* >= 4.5:1 on surface */
+  --text-faint: var(--gray-700); /* decorative only, fails 4.5:1 */
+  --border: var(--ink-500);
+  --border-strong: var(--gray-700);
+
+  --accent: var(--amber-500);
+  --accent-hover: var(--amber-400);
+  --accent-text: var(--amber-500); /* amber used as text/outline */
+  --on-accent: var(--ink-700);
+  --available: var(--green-500);
+}
+
+/* ---- Semantic roles: light ---- */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --ground: var(--paper-100);
+  --surface: var(--paper-50);
+  --surface-2: #ffffff;
+  --surface-3: var(--paper-100);
+  --surface-4: var(--paper-200);
+  --paper: var(--ink-700); /* inverted panel flips to dark in light theme */
+  --on-paper: var(--paper-50);
+  --on-paper-muted: var(--gray-300);
+
+  --text: var(--ink-700);
+  --text-strong: var(--ink-900);
+  --text-muted: #4a4a52; /* 7.8:1 on paper */
+  --text-subtle: #62626b; /* 5.3:1 on paper */
+  --text-faint: #8a8a8a; /* decorative only */
+  --border: var(--paper-200);
+  --border-strong: #8a8a8a;
+
+  --accent: var(--amber-500);
+  --accent-hover: var(--amber-400);
+  --accent-text: var(--amber-ink);
+  --on-accent: var(--ink-700);
+  --available: #1f8a1d;
+}
+
+/* ---- Browser surfaces ---- */
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
