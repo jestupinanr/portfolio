@@ -56,25 +56,28 @@ function initHero() {
 }
 
 function initAbout() {
-  // Manifesto words ink in one by one as the paragraph scrolls through the viewport
-  const p = document.querySelector<HTMLElement>('[data-manifesto]');
-  if (!p) return;
-  const words = Array.from(p.querySelectorAll<HTMLElement>('[data-w]'));
-  let last = -1;
-  p.setAttribute('data-armed', '');
-  ScrollTrigger.create({
-    trigger: p,
-    start: 'top 80%',
-    end: 'bottom 55%',
-    invalidateOnRefresh: true,
-    onUpdate: (self) => {
-      const k = Math.round(self.progress * words.length);
-      if (k === last) return;
-      last = k;
-      words.forEach((w, i) => w.classList.toggle('is-on', i < k));
-    },
-  });
-  return () => p.removeAttribute('data-armed');
+  // Manifesto words ink in one by one as the paragraph scrolls through the viewport.
+  // One paragraph per language is in the page; the hidden one has no height, so it never fires.
+  const paras = Array.from(document.querySelectorAll<HTMLElement>('[data-manifesto]'));
+  if (!paras.length) return;
+  for (const p of paras) {
+    const words = Array.from(p.querySelectorAll<HTMLElement>('[data-w]'));
+    let last = -1;
+    p.setAttribute('data-armed', '');
+    ScrollTrigger.create({
+      trigger: p,
+      start: 'top 80%',
+      end: 'bottom 55%',
+      invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        const k = Math.round(self.progress * words.length);
+        if (k === last) return;
+        last = k;
+        words.forEach((w, i) => w.classList.toggle('is-on', i < k));
+      },
+    });
+  }
+  return () => paras.forEach((p) => p.removeAttribute('data-armed'));
 }
 
 function initWork() {
@@ -236,4 +239,8 @@ export function initMotion() {
   mm.add('(prefers-reduced-motion: no-preference)', initCase);
   mm.add('(min-width: 0px)', initToc);
   mm.add('(prefers-reduced-motion: reduce)', showStill);
+  return () => {
+    mm.revert();
+    ScrollTrigger.getAll().forEach((t) => t.kill());
+  };
 }

@@ -23,4 +23,5 @@ export function initPanels() {
     el.setAttribute('data-pre', '');
     io.observe(el);
   }
+  return () => io.disconnect();
 }

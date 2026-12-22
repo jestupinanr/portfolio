@@ -27,4 +27,5 @@ export function initStack() {
   }
   document.addEventListener('stackchange', paint);
   paint();
+  return () => document.removeEventListener('stackchange', paint);
 }

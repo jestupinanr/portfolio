@@ -41,7 +41,7 @@ const elsewhere = [
   </div>
   <div class="legal">
     <span>© {new Date().getFullYear()} Juan Diego Estupiñán · Built with Astro</span>
-    <a href="#top" data-back-top>Back to top</a>
+    <a href={base ? '#top' : '#home'}>Back to top</a>
   </div>
   <div class="glow" aria-hidden="true"></div>
   <p class="name" aria-hidden="true">Juan Diego</p>
@@ -157,7 +157,7 @@ const elsewhere = [
       padding: 56px 20px 0;
     }
     .name {
-      font-size: 21vw;
+      font-size: 17vw;
     }
   }
   @media (prefers-reduced-motion: reduce) {
