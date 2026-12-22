@@ -1,0 +1,61 @@
+---
+// Rounded framed section. Every home/case-study section is a Panel.
+// overflow: clip (not hidden) so position: sticky keeps working inside.
+interface Props {
+  id?: string;
+  tone?: 'surface' | 'surface-2' | 'paper' | 'accent';
+  class?: string;
+  label?: string; // aria-label when the panel has no heading
+}
+const { id, tone = 'surface', class: className, label } = Astro.props;
+---
+
+<section id={id} class:list={['panel', `panel--${tone}`, className]} data-panel aria-label={label}>
+  <slot />
+</section>
+
+<style>
+  .panel {
+    display: block;
+    margin: 0 var(--panel-gap) var(--panel-gap);
+    border-radius: var(--panel-radius);
+    overflow: clip;
+    transform-origin: 50% 0;
+    background: var(--surface);
+    color: var(--text);
+    scroll-margin-top: var(--panel-gap);
+  }
+  .panel--surface-2 {
+    background: var(--surface-2);
+  }
+  .panel--paper {
+    background: var(--paper);
+    color: var(--on-paper);
+  }
+  .panel--accent {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  /* Settle-in: below-the-fold panels start slightly small and grow once (see scripts/panels.ts) */
+  .panel[data-pre] {
+    transform: scale(0.96);
+    opacity: 0.35;
+  }
+  .panel[data-go] {
+    transition:
+      transform var(--dur-panel) var(--ease-out-expo),
+      opacity 420ms ease;
+  }
+  @media (max-width: 720px) {
+    .panel {
+      margin: 0 8px 8px;
+      border-radius: var(--radius-lg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panel[data-pre] {
+      transform: none;
+      opacity: 1;
+    }
+  }
+</style>
