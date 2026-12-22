@@ -358,9 +358,11 @@ export const es: Record<string, string> = {
   "Present the company's information clearly on a single page.": "Presentar la información de la empresa de forma clara en una sola página.",
   "I designed the page and built it.": "Diseñé la página y la desarrollé.",
   "Users waited before they could even begin verifying their identity.": "Los usuarios esperaban antes de poder empezar a verificar su identidad.",
-  "Loading the SDK ahead of time means the camera is ready when the person reaches that step. There was no noticeable trade-off in our tests.": "Cargar el SDK con anticipación hace que la cámara esté lista cuando la persona llega a ese paso. No hubo una desventaja notable en nuestras pruebas.",
   "Overloaded global state made the most-used portal hard to maintain and slow to extend.": "Un estado global sobrecargado hacía que el portal más usado fuera difícil de mantener y lento de ampliar.",
   "Landing page for an investment app.": "Landing page de una app de inversión.",
+  "Physics-based gameplay": "Jugabilidad con físicas",
+  "Physics made the game harder to win.": "Las físicas hicieron que el juego fuera más difícil de ganar.",
+  "Loading the SDK ahead of time means the camera is ready when the person reaches that step. There was no downside, only advantages: the SDK loaded faster.": "Cargar el SDK con anticipación hace que la cámara esté lista cuando la persona llega a ese paso. No hubo desventajas, solo ventajas: el SDK cargaba más rápido.",
 };
 
 export const esPatterns: Array<[RegExp, string]> = [

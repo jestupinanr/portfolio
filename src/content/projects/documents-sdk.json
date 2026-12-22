@@ -120,7 +120,7 @@
   "decisions": [
     {
       "title": "Get the camera ready before it’s needed",
-      "text": "Loading the SDK ahead of time means the camera is ready when the person reaches that step. There was no noticeable trade-off in our tests."
+      "text": "Loading the SDK ahead of time means the camera is ready when the person reaches that step. There was no downside, only advantages: the SDK loaded faster."
     },
     {
       "title": "Roll out one channel at a time",
