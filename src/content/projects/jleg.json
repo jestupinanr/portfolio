@@ -1,0 +1,110 @@
+{
+  "title": "JLEG",
+  "order": 0,
+  "lede": "A landing page for JLEG, a pilot drop of gym wear sewn in Bogotá.",
+  "liveUrl": "https://jleg-web.vercel.app/",
+  "meta": [
+    {
+      "label": "Company",
+      "value": "Personal project"
+    },
+    {
+      "label": "Role",
+      "value": "Design and development"
+    },
+    {
+      "label": "When",
+      "value": "2026"
+    },
+    {
+      "label": "Team",
+      "value": "Solo project"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Next.js",
+      "icon": "siNextdotjs"
+    },
+    {
+      "name": "Three.js",
+      "icon": "siThreedotjs"
+    },
+    {
+      "name": "GSAP",
+      "icon": "siGreensock"
+    },
+    {
+      "name": "Claude Code",
+      "icon": "siClaude"
+    },
+    {
+      "name": "Gemini",
+      "icon": "siGooglegemini"
+    }
+  ],
+  "cardStack": [
+    {
+      "name": "Next.js",
+      "icon": "siNextdotjs"
+    },
+    {
+      "name": "Three.js",
+      "icon": "siThreedotjs"
+    },
+    {
+      "name": "GSAP",
+      "icon": "siGreensock"
+    }
+  ],
+  "stacks": [
+    "front"
+  ],
+  "card": {
+    "badge": "Personal",
+    "blurb": "Interactive landing page to present JLEG's first drop, with garments you can rotate in 3D.",
+    "alt": "JLEG landing page with a rotating compression shirt"
+  },
+  "cover": {
+    "caption": "JLEG home: the product viewer and its color options. Gallery images are AI-generated concept visuals.",
+    "image": "../../assets/projects/jleg.png",
+    "alt": "JLEG landing page with a rotating compression shirt"
+  },
+  "result": {
+    "kind": "text",
+    "text": "In progress. An interactive landing page to present JLEG's first drop."
+  },
+  "problem": [
+    "A new gym clothing brand needed a way to show its first drop in detail. Product photos alone don't show how a garment is cut and built, so the page lets people explore each piece in 3D and follow its construction as they scroll."
+  ],
+  "builtTitle": "What I built",
+  "built": [
+    {
+      "title": "A product you can rotate",
+      "text": "A viewer where you drag the shirt to turn it, switch between three colors and see the back."
+    },
+    {
+      "title": "Reserve a piece",
+      "text": "A small configurator for piece, color and size that writes a ready message to copy and paste into the JLEG chat."
+    },
+    {
+      "title": "One page, in Spanish",
+      "text": "A single landing page for men, women and the baggy jogger, with the process from fabrics to prototype to inventory."
+    },
+    {
+      "title": "AI concept imagery",
+      "text": "Product visuals created with Gemini for the drop gallery."
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Next.js as the base",
+      "text": "A familiar, production-ready framework let me put the effort into the 3D scene and animations instead of setup."
+    },
+    {
+      "title": "3D garments instead of static photos",
+      "text": "It costs more performance work, but it lets people rotate the product, change colors and see details a photo can't show."
+    }
+  ],
+  "next": "dashboard-3"
+}

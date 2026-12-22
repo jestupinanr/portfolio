@@ -14,6 +14,7 @@ const projects = defineCollection({
       title: z.string(),
       order: z.number(), // position in the Work rail
       lede: z.string(),
+      liveUrl: z.string().url().optional(), // public site, shown as a button in the intro
       meta: z.array(z.object({ label: z.string(), value: z.string() })), // Company/Client, Role, When, Team
       stack: z.array(tech), // intro chips
       cardStack: z.array(tech), // stack pill on the rail card

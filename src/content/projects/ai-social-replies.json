@@ -1,6 +1,6 @@
 {
   "title": "AI Social Replies",
-  "order": 9,
+  "order": 10,
   "lede": "An internal tool that answers social media messages with AI, in the brand’s own tone.",
   "meta": [
     {
@@ -13,19 +13,35 @@
     },
     {
       "label": "When",
-      "value": "[YEAR]"
+      "value": "2024"
     },
     {
       "label": "Team",
-      "value": "[Team size]"
+      "value": "Internal project at Antpack. I led it"
     }
   ],
   "stack": [
     {
+      "name": "Next.js",
+      "icon": "siNextdotjs"
+    },
+    {
+      "name": "NestJS",
+      "icon": "siNestjs"
+    },
+    {
       "name": "OpenAI API"
     },
     {
-      "name": "[Stack]"
+      "name": "Facebook API",
+      "icon": "siFacebook"
+    },
+    {
+      "name": "Instagram API",
+      "icon": "siInstagram"
+    },
+    {
+      "name": "Database"
     }
   ],
   "cardStack": [
@@ -52,8 +68,7 @@
     "text": "Almost finished when I left Antpack. The launch was postponed, so it never went live."
   },
   "problem": [
-    "[One sentence: what the client or team needed, and what made it hard.]",
-    "[2–3 sentences: who used it, what wasn't working before, and why it mattered to the business.]"
+    "Brands had many comments on their social networks that went unanswered. Each one needed to be read, analyzed and answered in the brand’s voice."
   ],
   "builtTitle": "What I built",
   "built": [
@@ -70,23 +85,23 @@
       "text": "A dashboard with the brand’s tone, audience satisfaction and the messages answered automatically."
     },
     {
-      "title": "[Another part you built]",
-      "text": "[Detail]"
+      "title": "Reply from one place",
+      "text": "Users answer comments from the app, with no need to open each social network or switch between accounts."
     }
   ],
   "decisions": [
     {
-      "title": "[Decision, e.g. why this framework]",
-      "text": "[What you chose, the trade-off, and why it was the right call.]"
+      "title": "Per-account sign-in",
+      "text": "Managing several brands means several Facebook and Instagram accounts, so each one is connected through its own login."
     },
     {
-      "title": "[Decision, e.g. why this framework]",
-      "text": "[What you chose, the trade-off, and why it was the right call.]"
+      "title": "Limits on AI replies",
+      "text": "ChatGPT’s responses were constrained to prevent misuse."
     },
     {
-      "title": "[Decision, e.g. why this framework]",
-      "text": "[What you chose, the trade-off, and why it was the right call.]"
+      "title": "Brand-aware replies",
+      "text": "The account’s information set the tone, emoji use and personalization of each reply."
     }
   ],
-  "next": "dashboard-3"
+  "next": "jleg"
 }

@@ -1,6 +1,6 @@
 {
   "title": "Documents SDK",
-  "order": 2,
+  "order": 3,
   "lede": "The SDK Unico’s clients use to capture identity documents. I didn’t build it from scratch: I made it faster, steadier and available in more places.",
   "meta": [
     {
@@ -17,7 +17,7 @@
     },
     {
       "label": "Team",
-      "value": "[Team size]"
+      "value": "5 (2 frontend, 3 backend)"
     }
   ],
   "stack": [
@@ -96,7 +96,7 @@
   },
   "problem": [
     "Opening the camera took about 10 seconds, and some devices couldn’t use the SDK at all.",
-    "[2–3 sentences: what that meant for the people verifying their identity, and for Unico’s clients.]"
+    "Users waited before they could even begin verifying their identity."
   ],
   "builtTitle": "What I improved",
   "built": [
@@ -120,7 +120,7 @@
   "decisions": [
     {
       "title": "Get the camera ready before it’s needed",
-      "text": "Loading the SDK ahead of time means the camera is ready when the person reaches that step. [Trade-off, e.g. what it costs to preload]"
+      "text": "Loading the SDK ahead of time means the camera is ready when the person reaches that step. There was no noticeable trade-off in our tests."
     },
     {
       "title": "Roll out one channel at a time",

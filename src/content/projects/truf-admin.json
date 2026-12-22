@@ -1,6 +1,6 @@
 {
   "title": "TRUF Admin",
-  "order": 5,
+  "order": 6,
   "lede": "The admin panel behind the TRUF store: products, subscriptions and accounts.",
   "meta": [
     {
@@ -13,11 +13,11 @@
     },
     {
       "label": "When",
-      "value": "[YEAR] · Antpack 2022 – 2024"
+      "value": "2023–2024 · Antpack"
     },
     {
       "label": "Team",
-      "value": "[Team size and your part]"
+      "value": "Agency team (Antpack). Main frontend developer, supporting the backend"
     }
   ],
   "stack": [
@@ -53,7 +53,7 @@
     "back"
   ],
   "card": {
-    "blurb": "Admin panel for the TRUF store: products, subscriptions and accounts. [ONE-LINE RESULT]",
+    "blurb": "Admin panel for the TRUF store: products, stock, subscriptions, users and content.",
     "alt": "TRUF Admin panel menu"
   },
   "cover": {
@@ -63,11 +63,10 @@
   },
   "result": {
     "kind": "text",
-    "text": "[ONE-LINE RESULT, e.g. what the TRUF team could now manage on its own.]"
+    "text": "An admin panel where the client manages everything in the store: products, details, ingredients, stock, subscriptions, users, translations and editable content."
   },
   "problem": [
-    "[One sentence: what the client or team needed, and what made it hard.]",
-    "[2–3 sentences: who used it, what wasn't working before, and why it mattered to the business.]"
+    "The client needed to run the store without depending on developers: edit stock and products, add details and ingredients, manage subscriptions and see the platform’s users."
   ],
   "builtTitle": "What I built",
   "built": [
@@ -84,22 +83,18 @@
       "text": "Orders, coupons, reports and a metrics view for the business."
     },
     {
-      "title": "[Another part you built]",
-      "text": "[Detail]"
+      "title": "Profile-based permissions",
+      "text": "Each profile sees and edits only what it should. I also worked with the designers, contributing ideas for the interface."
     }
   ],
   "decisions": [
     {
-      "title": "[Decision, e.g. why this framework]",
-      "text": "[What you chose, the trade-off, and why it was the right call.]"
+      "title": "A separate project and URL",
+      "text": "Keeping the admin apart from the store isolated it from customers and let each one evolve on its own."
     },
     {
-      "title": "[Decision, e.g. why this framework]",
-      "text": "[What you chose, the trade-off, and why it was the right call.]"
-    },
-    {
-      "title": "[Decision, e.g. why this framework]",
-      "text": "[What you chose, the trade-off, and why it was the right call.]"
+      "title": "Responsive by default",
+      "text": "The team could manage the store from a phone or tablet, not only a desktop."
     }
   ],
   "next": "winis"

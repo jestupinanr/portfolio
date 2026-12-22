@@ -1,6 +1,6 @@
 {
   "title": "Dashboard 3.0",
-  "order": 0,
+  "order": 1,
   "lede": "Rebuilding a slow, disorganized client dashboard in Next.js, ready for its redesign.",
   "meta": [
     {

@@ -1,6 +1,6 @@
 {
   "title": "WINIS",
-  "order": 6,
+  "order": 7,
   "lede": "A tower-building game for a candy brand, played in the browser.",
   "meta": [
     {
@@ -13,11 +13,11 @@
     },
     {
       "label": "When",
-      "value": "[YEAR]"
+      "value": "2024"
     },
     {
       "label": "Team",
-      "value": "[Team size] · I built the whole frontend"
+      "value": "Agency team (Antpack). I built the entire game and its data storage"
     }
   ],
   "stack": [
@@ -50,53 +50,40 @@
     "front"
   ],
   "card": {
-    "blurb": "Browser tower-building game. [ONE-LINE RESULT]",
+    "blurb": "Web game for a Winis campaign, where the highest score won a prize.",
     "alt": "WINIS tower-building game in the browser"
   },
   "cover": {
-    "caption": "[Caption, e.g. link to play it]",
+    "caption": "The game is no longer online because it was built for a limited-time campaign.",
     "image": "../../assets/projects/winis.webp",
     "alt": "WINIS tower-building game in the browser"
   },
   "result": {
     "kind": "text",
-    "text": "[ONE-LINE RESULT]"
+    "text": "A web game for a Winis campaign, where the highest score won a prize."
   },
   "problem": [
-    "[One sentence: what the client or team needed, and what made it hard.]",
-    "[2–3 sentences: who used it, what wasn't working before, and why it mattered to the business.]"
+    "The campaign had to reach as many people as possible, so the game had to be digital and work well on phones, since many players didn't have a computer."
   ],
   "builtTitle": "What I built",
   "built": [
     {
-      "title": "Game built with Phaser",
-      "text": "[What you built with Phaser: the game loop, physics, levels…]"
+      "title": "The full game in Phaser",
+      "text": "Gameplay, physics and scoring."
     },
     {
-      "title": "The whole frontend",
-      "text": "I built the full frontend of the game for the candy company, in Next.js and TypeScript."
-    },
-    {
-      "title": "[Another part you built]",
-      "text": "[Detail]"
-    },
-    {
-      "title": "[Another part you built]",
-      "text": "[Detail]"
+      "title": "Score storage in Excel",
+      "text": "Player data saved to a spreadsheet that only the campaign manager could access."
     }
   ],
   "decisions": [
     {
-      "title": "[Decision, e.g. why this framework]",
-      "text": "[What you chose, the trade-off, and why it was the right call.]"
+      "title": "Mobile first",
+      "text": "Most players would join from their phones."
     },
     {
-      "title": "[Decision, e.g. why this framework]",
-      "text": "[What you chose, the trade-off, and why it was the right call.]"
-    },
-    {
-      "title": "[Decision, e.g. why this framework]",
-      "text": "[What you chose, the trade-off, and why it was the right call.]"
+      "title": "Private data access",
+      "text": "Only the person running the campaign could see the spreadsheet."
     }
   ],
   "next": "ebloqs"

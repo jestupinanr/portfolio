@@ -1,6 +1,6 @@
 {
   "title": "TRUF",
-  "order": 4,
+  "order": 5,
   "lede": "An e-commerce store for pet products, with online payments.",
   "meta": [
     {
@@ -13,11 +13,11 @@
     },
     {
       "label": "When",
-      "value": "[YEAR] · Antpack 2022 – 2024"
+      "value": "2023–2024 · Antpack"
     },
     {
       "label": "Team",
-      "value": "[Team size and your part]"
+      "value": "Agency team (Antpack). Main frontend developer, supporting the backend"
     }
   ],
   "stack": [
@@ -64,7 +64,7 @@
     "data"
   ],
   "card": {
-    "blurb": "E-commerce store for pet products with a payment gateway. [ONE-LINE RESULT]",
+    "blurb": "E-commerce store for pet diets with subscriptions, automated shipping and recurring payments.",
     "alt": "TRUF store home page"
   },
   "cover": {
@@ -74,43 +74,30 @@
   },
   "result": {
     "kind": "text",
-    "text": "[ONE-LINE RESULT, e.g. what the store made possible for the client.]"
+    "text": "Launched an e-commerce store for pet diets with subscriptions, user profiles, automated shipping, automatic recurring payments and editable content."
   },
   "problem": [
-    "[One sentence: what the client or team needed, and what made it hard.]",
-    "[2–3 sentences: who used it, what wasn't working before, and why it mattered to the business.]"
+    "The client only sold in person and needed to start selling online. The store had to support one-time purchases and monthly subscriptions for customers who wanted their pet’s food delivered every month."
   ],
   "builtTitle": "What I built",
   "built": [
     {
-      "title": "Payments with Stripe",
-      "text": "Integrated Stripe as the store’s payment gateway."
+      "title": "Most of the storefront",
+      "text": "Home with editable content, product list and detail pages, sign-in and subscription settings."
     },
     {
-      "title": "Motion with Framer Motion",
-      "text": "Scroll animations, loading icons and button interactions across the store."
-    },
-    {
-      "title": "[Another part you built]",
-      "text": "[e.g. product management or content editing, if it was this store]"
-    },
-    {
-      "title": "[Another part you built]",
-      "text": "[Detail]"
+      "title": "Checkout and payments",
+      "text": "Integrated Stripe as the payment gateway for one-time and recurring payments."
     }
   ],
   "decisions": [
     {
-      "title": "[Decision, e.g. why this framework]",
-      "text": "[What you chose, the trade-off, and why it was the right call.]"
+      "title": "Lazy-loaded images and cached content",
+      "text": "The store is image-heavy, so loading images only when needed and caching content kept pages fast."
     },
     {
-      "title": "[Decision, e.g. why this framework]",
-      "text": "[What you chose, the trade-off, and why it was the right call.]"
-    },
-    {
-      "title": "[Decision, e.g. why this framework]",
-      "text": "[What you chose, the trade-off, and why it was the right call.]"
+      "title": "Friendly micro-interactions",
+      "text": "Scroll animations, animated loading icons and button interactions with Framer Motion and CSS made the shopping experience feel more alive."
     }
   ],
   "next": "truf-admin"

@@ -1,6 +1,6 @@
 {
   "title": "Client Portal · Brazil",
-  "order": 1,
+  "order": 2,
   "lede": "Unico’s most used client dashboard. I didn’t start it: I added new tools and made its code easier to grow.",
   "meta": [
     {
@@ -83,7 +83,7 @@
   },
   "problem": [
     "Everything lived in one global context, and the team couldn’t change the language or the framework.",
-    "[2–3 sentences: what that made hard day to day, e.g. adding features or finding bugs.]"
+    "Overloaded global state made the most-used portal hard to maintain and slow to extend."
   ],
   "builtTitle": "What I improved",
   "built": [
