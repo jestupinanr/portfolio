@@ -260,6 +260,18 @@ export const es: Record<string, string> = {
   "GWS ERP billing dashboard.": "Dashboard de facturación de GWS ERP.",
   "Get the camera ready before it’s needed": "Tener la cámara lista antes de que se necesite",
   "Loading the SDK ahead of time means the camera is ready when the person reaches that step. [Trade-off, e.g. what it costs to preload]": "Cargar el SDK con anticipación hace que la cámara esté lista cuando la persona llega a ese paso. [Trade-off, e.g. what it costs to preload]",
+  "Personal": "Personal",
+  "Personal project": "Proyecto personal",
+  "A landing page for JLEG, a pilot drop of gym wear sewn in Bogotá.": "Una landing page para JLEG, un drop piloto de ropa de gimnasio cosida en Bogotá.",
+  "Landing page for a pilot gym wear drop made in Bogotá, with a product you can rotate. [ONE-LINE RESULT]": "Landing page de un drop piloto de ropa de gimnasio hecha en Bogotá, con un producto que se puede girar. [ONE-LINE RESULT]",
+  "JLEG landing page with a rotating compression shirt": "Landing page de JLEG con una camiseta de compresión que gira",
+  "JLEG home: the product viewer and its color options.": "Inicio de JLEG: el visor del producto y sus colores.",
+  "A product you can rotate": "Un producto que se puede girar",
+  "A viewer where you drag the shirt to turn it, switch between three colors and see the back.": "Un visor donde arrastras la camiseta para girarla, cambias entre tres colores y ves la espalda.",
+  "Reserve a piece": "Apartar una pieza",
+  "A small configurator for piece, color and size that writes a ready message to copy and paste into the JLEG chat.": "Un pequeño configurador de pieza, color y talla que escribe un mensaje listo para copiar y pegar en el chat de JLEG.",
+  "One page, in Spanish": "Una sola página, en español",
+  "A single landing page for men, women and the baggy jogger, with the process from fabrics to prototype to inventory.": "Una sola landing page para hombre, mujer y el jogger baggy, con el proceso de telas, prototipo e inventario.",
 };
 
 export const esPatterns: Array<[RegExp, string]> = [

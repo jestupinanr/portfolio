@@ -1,0 +1,89 @@
+{
+  "title": "JLEG",
+  "order": 10,
+  "lede": "A landing page for JLEG, a pilot drop of gym wear sewn in Bogotá.",
+  "meta": [
+    {
+      "label": "Company",
+      "value": "Personal project"
+    },
+    {
+      "label": "Role",
+      "value": "[Your role]"
+    },
+    {
+      "label": "When",
+      "value": "[YEAR]"
+    },
+    {
+      "label": "Team",
+      "value": "[Solo / team size]"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Next.js",
+      "icon": "siNextdotjs"
+    },
+    {
+      "name": "[Other tech]"
+    }
+  ],
+  "cardStack": [
+    {
+      "name": "Next.js",
+      "icon": "siNextdotjs"
+    }
+  ],
+  "stacks": [
+    "front"
+  ],
+  "card": {
+    "badge": "Personal",
+    "blurb": "Landing page for a pilot gym wear drop made in Bogotá, with a product you can rotate. [ONE-LINE RESULT]",
+    "alt": "JLEG landing page with a rotating compression shirt"
+  },
+  "cover": {
+    "caption": "JLEG home: the product viewer and its color options.",
+    "image": "../../assets/projects/jleg.png",
+    "alt": "JLEG landing page with a rotating compression shirt"
+  },
+  "result": {
+    "kind": "text",
+    "text": "[ONE-LINE RESULT]"
+  },
+  "problem": [
+    "[One sentence: what the drop needed from its site, and what made it hard.]",
+    "[2–3 sentences: who the page is for, what it had to help them do, and why it mattered.]"
+  ],
+  "builtTitle": "What I built",
+  "built": [
+    {
+      "title": "A product you can rotate",
+      "text": "A viewer where you drag the shirt to turn it, switch between three colors and see the back."
+    },
+    {
+      "title": "Reserve a piece",
+      "text": "A small configurator for piece, color and size that writes a ready message to copy and paste into the JLEG chat."
+    },
+    {
+      "title": "One page, in Spanish",
+      "text": "A single landing page for men, women and the baggy jogger, with the process from fabrics to prototype to inventory."
+    },
+    {
+      "title": "[Another part you built]",
+      "text": "[Detail]"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "[Decision, e.g. why Next.js]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    },
+    {
+      "title": "[Decision, e.g. reserve through a chat message instead of a checkout]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    }
+  ],
+  "next": "dashboard-3"
+}
