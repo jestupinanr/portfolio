@@ -44,18 +44,21 @@ export function initDock() {
 
   // Active chapter + progress
   let ticking = false;
+  const pinned = !!dock.dataset.current; // case study pages: the current chapter is fixed by the server
   const update = () => {
     ticking = false;
     const vh = window.innerHeight;
-    let cur = '';
-    for (const id of sections) {
-      const el = document.getElementById(id);
-      if (el && el.getBoundingClientRect().top <= vh * 0.45) cur = id;
-    }
-    for (const a of items) {
-      const on = !!cur && a.dataset.sec === cur;
-      if (on) a.setAttribute('aria-current', 'true');
-      else a.removeAttribute('aria-current');
+    if (!pinned) {
+      let cur = '';
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= vh * 0.45) cur = id;
+      }
+      for (const a of items) {
+        const on = !!cur && a.dataset.sec === cur;
+        if (on) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      }
     }
     if (bar) {
       const max = document.documentElement.scrollHeight - vh;

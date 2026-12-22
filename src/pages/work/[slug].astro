@@ -1,0 +1,734 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import * as simpleIcons from 'simple-icons';
+import Layout from '../../layouts/Layout.astro';
+import Panel from '../../components/shell/Panel.astro';
+import AccordionItem from '../../components/shell/AccordionItem.astro';
+import Footer from '../../components/shell/Footer.astro';
+import CoverDiagram from '../../components/case/CoverDiagram.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }));
+}
+
+const { project } = Astro.props;
+const d = project.data;
+const next = await getEntry('projects', d.next);
+if (!next) throw new Error(`Project "${project.id}" points to a missing next project "${d.next}"`);
+
+// Bars: width = the "after" value on a 0..100 scale (scores) or on the larger of the two (units like seconds).
+// JS starts each bar at the old value and grows it once; without JS the final state is already drawn.
+const bars =
+  d.result.kind === 'bars'
+    ? d.result.bars.map((b) => {
+        const unit = !!b.suffix?.trim();
+        const max = unit ? Math.max(b.from, b.to) : 100;
+        return { ...b, width: (b.to / max) * 100, start: b.from / b.to, marker: unit ? null : b.from };
+      })
+    : [];
+
+const toc = [
+  { id: 'result', label: 'Result' },
+  { id: 'problem', label: 'Problem' },
+  { id: 'built', label: 'Built' },
+  { id: 'decisions', label: 'Decisions' },
+];
+const icon = (name?: string) => (name ? (simpleIcons as any)[name] : null);
+---
+
+<Layout title={`${d.title} · Juan Diego Estupiñán`} description={d.lede} page="case">
+  <main id="top" class="case" data-case>
+    <a class="back" href="/#projects">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5" /><path d="M11 6l-6 6 6 6" /></svg>
+      Work
+    </a>
+
+    <!-- INTRO -->
+    <Panel id="intro" tone="surface-2" label={d.title}>
+      <div class="intro">
+        <h1 class="rise" style="--d: 0.05s">{d.title}</h1>
+        <p class="lede rise" style="--d: 0.12s">{d.lede}</p>
+        <dl class="meta rise" style="--d: 0.19s">
+          {d.meta.map((m) => (
+            <div><dt>{m.label}</dt><dd>{m.value}</dd></div>
+          ))}
+        </dl>
+        <ul class="chips rise" style="--d: 0.26s" aria-label="Stack">
+          {d.stack.map((t) => {
+            const ic = icon(t.icon);
+            return (
+              <li class="chip" style={ic ? `--b: #${ic.hex}` : undefined}>
+                {ic && <svg class="si" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d={ic.path} /></svg>}
+                {t.name}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </Panel>
+
+    <!-- COVER -->
+    <Panel id="cover" tone="surface" label="Cover">
+      <div class="coverwrap">
+        <div class="tilt" data-tilt>
+          <div class="cover">
+            <div class="cover__inner" data-cover={d.cover.image ? 'image' : 'diagram'}>
+              {d.cover.image ? (
+                <Image src={d.cover.image} alt={d.cover.alt ?? d.title} widths={[800, 1300, 1800]} sizes="(min-width: 1348px) 1300px, 100vw" loading="eager" class="cover__img" />
+              ) : (
+                d.cover.diagram && <CoverDiagram kind={d.cover.diagram} />
+              )}
+            </div>
+          </div>
+          {d.cover.caption && <p class="caption">{d.cover.caption}</p>}
+        </div>
+      </div>
+    </Panel>
+
+    <!-- RESULT -->
+    <Panel id="result" tone="surface-2" label="The result">
+      <div class="inner" data-results>
+        {d.result.kind === 'bars' ? (
+          <div class="stackcol">
+            <div class="head">
+              <h2>The result</h2>
+              <p class="sub">{d.result.subtitle}</p>
+            </div>
+            <div class="bars">
+              {bars.map((b) => (
+                <div class="bar">
+                  <div class="bar__row">
+                    <span class="bar__label">{b.label}</span>
+                    <span class="bar__nums">
+                      <span class="bar__from">{b.prefix}{b.from}{b.suffix}</span>
+                      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+                      <span class="bar__to">{b.prefix}<span data-count data-from={b.from} data-to={b.to}>{b.to}</span>{b.suffix}</span>
+                    </span>
+                  </div>
+                  <div class="track">
+                    <span class="fill" aria-hidden="true" data-bar data-start={b.start.toFixed(4)} style={`width: ${b.width}%`}></span>
+                    {b.marker !== null && <span class="mark" aria-hidden="true" style={`left: ${b.marker}%`}></span>}
+                  </div>
+                  {d.result.kind === 'bars' && d.result.note && bars.length === 1 && <p class="note">{d.result.note}</p>}
+                </div>
+              ))}
+            </div>
+            {d.result.kind === 'bars' && d.result.note && bars.length > 1 && <p class="note">{d.result.note}</p>}
+            {d.result.kind === 'bars' && d.result.tags && (
+              <ul class="tags">{d.result.tags.map((t) => <li>{t}</li>)}</ul>
+            )}
+          </div>
+        ) : (
+          <div class="split">
+            <h2>The result</h2>
+            <p class="statement statement--accent">{d.result.text}</p>
+          </div>
+        )}
+      </div>
+    </Panel>
+
+    <!-- PROBLEM -->
+    <Panel id="problem" tone="paper" label="The problem">
+      <div class="inner">
+        <div class="split">
+          <h2>The problem</h2>
+          <div class="textcol">
+            {d.problem.map((p, i) => (i === 0 ? <p class="statement">{p}</p> : <p class="body">{p}</p>))}
+          </div>
+        </div>
+      </div>
+    </Panel>
+
+    <!-- WHAT I BUILT -->
+    <Panel id="built" tone="surface-2" label={d.builtTitle}>
+      <div class="inner">
+        <div class="stackcol">
+          <h2>{d.builtTitle}</h2>
+          <div class="built">
+            {d.built.map((b) => (
+              <div class="built__item">
+                <h3>{b.title}</h3>
+                <p>{b.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Panel>
+
+    <!-- KEY DECISIONS -->
+    <Panel id="decisions" tone="surface" label="Key decisions">
+      <div class="inner">
+        <div class="stackcol">
+          <h2>Key decisions</h2>
+          <div class="decisions" data-accordion>
+            {d.decisions.map((dec, i) => (
+              <AccordionItem id={`dec-${i}`} open={i === 0}>
+                <Fragment slot="header"><span class="dec__title">{dec.title}</span></Fragment>
+                <p class="dec__text">{dec.text}</p>
+              </AccordionItem>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Panel>
+
+    <!-- NEXT PROJECT -->
+    <Panel id="next" tone="surface-2" label="Next project">
+      <div class="nextwrap">
+        <a class="next" href={`/work/${next.id}`}>
+          <span class="next__kicker">Next project</span>
+          <span class="next__title">
+            {next.data.title}
+            <span class="next__arrow" aria-hidden="true">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+            </span>
+          </span>
+          <span class="peek" aria-hidden="true">
+            {next.data.cover.image ? (
+              <Image src={next.data.cover.image} alt="" widths={[260, 520]} sizes="260px" class="peek__img" />
+            ) : (
+              <span class="peek__text">{next.data.title}</span>
+            )}
+          </span>
+        </a>
+      </div>
+    </Panel>
+
+    <!-- On this page -->
+    <div class="tocwrap">
+      <nav class="toc" aria-label="On this page" data-toc>
+        {toc.map((t) => <a href={`#${t.id}`} data-toc-link={t.id}>{t.label}</a>)}
+      </nav>
+    </div>
+
+    <Footer base="/" />
+  </main>
+</Layout>
+
+<style>
+  .case {
+    padding-top: var(--panel-gap);
+  }
+  /* ---- Back link ---- */
+  .back {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 16px;
+    color: var(--text-strong);
+    text-decoration: none;
+    font-size: var(--text-label);
+    font-weight: 600;
+    background: color-mix(in srgb, var(--surface-4) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    transition: transform 200ms var(--ease-out), background-color 200ms ease;
+    animation: rise 0.6s var(--ease-out-expo) both;
+  }
+  /* ---- Shared section parts ---- */
+  .inner {
+    max-width: var(--content-max);
+    margin-inline: auto;
+    padding: var(--section-y) var(--section-x);
+  }
+  .stackcol {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+    font-weight: 700;
+    color: var(--text-strong);
+  }
+  .split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 64px;
+    align-items: flex-start;
+  }
+  .split > h2 {
+    flex: 1 1 260px;
+  }
+  .split > :not(h2) {
+    flex: 3 1 560px;
+  }
+  .textcol {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .statement {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.625rem);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .statement--accent {
+    color: var(--accent-text);
+  }
+  .body {
+    margin: 0;
+    max-width: 62ch;
+    font-size: var(--text-body-lg);
+    line-height: 1.7;
+    color: var(--on-paper-muted);
+  }
+  /* ---- Intro ---- */
+  .intro {
+    max-width: 1192px;
+    margin-inline: auto;
+    padding: 136px var(--section-x) 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 8.4vw, 7.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    color: var(--text-strong);
+  }
+  .lede {
+    margin: 0;
+    max-width: 860px;
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 2.4vw, 2.125rem);
+    line-height: 1.3;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 56px;
+    margin: 0;
+    padding-top: 24px;
+    border-top: 1.5px solid var(--border);
+  }
+  .meta div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .meta dt {
+    font-size: var(--text-meta);
+    color: var(--text-subtle);
+  }
+  .meta dd {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    color: var(--text-strong);
+    font-size: var(--text-meta);
+    font-weight: 500;
+  }
+  .si {
+    flex: none;
+    opacity: 0.9;
+    transition: color 260ms ease, opacity 260ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .chip:hover .si {
+      color: var(--b);
+      opacity: 1;
+    }
+  }
+  /* ---- Entrance (hero of the page; short and calm) ---- */
+  .rise {
+    animation: rise 0.6s var(--ease-out-expo) var(--d, 0s) both;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+  }
+  /* ---- Cover ---- */
+  .coverwrap {
+    max-width: 1396px;
+    margin-inline: auto;
+    padding: 48px;
+  }
+  .tilt {
+    width: 100%;
+    max-width: 1300px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 240ms var(--ease-out);
+    will-change: transform;
+  }
+  .cover {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--surface-3);
+    animation: reveal 700ms var(--ease-in-out) 0.25s both;
+  }
+  @keyframes reveal {
+    from { clip-path: inset(10% 22% 10% 22% round 28px); transform: scale(0.98); }
+    to { clip-path: inset(0 0 0 0 round 24px); transform: none; }
+  }
+  .cover__inner[data-cover='image'] {
+    transform: scale(1.08); /* room for the parallax drift; drawn diagrams never get cropped */
+  }
+  .cover :global(.cover__img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+  .caption {
+    margin: 0;
+    font-size: var(--text-meta);
+    color: var(--text-subtle);
+  }
+  /* ---- Result ---- */
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .sub {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+  }
+  .bars {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .bar {
+    display: grid;
+    gap: 12px;
+  }
+  .bar__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .bar__label {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  .bar__nums {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-strong);
+  }
+  .bar__from {
+    font-size: 1.25rem;
+    color: var(--text-subtle);
+    text-decoration: line-through;
+  }
+  .bar__to {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent-text);
+  }
+  .track {
+    position: relative;
+    height: 14px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-3);
+    overflow: hidden;
+  }
+  .fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    transform-origin: 0 50%;
+  }
+  .mark {
+    position: absolute;
+    top: -2px;
+    bottom: -2px;
+    width: 2px;
+    background: var(--surface-2);
+  }
+  .note {
+    margin: 0;
+    font-size: var(--text-label);
+    color: var(--text-muted);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tags li {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 10px 18px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  /* ---- Built ---- */
+  .built {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+    gap: 40px 56px;
+  }
+  .built__item {
+    border-top: 1.5px solid var(--border);
+    padding-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .built__item h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.625rem;
+    font-weight: 700;
+    line-height: var(--leading-heading);
+    color: var(--text-strong);
+  }
+  .built__item p {
+    margin: 0;
+    max-width: 52ch;
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    color: var(--text-muted);
+  }
+  /* ---- Decisions ---- */
+  .decisions {
+    border-bottom: 1px solid var(--border);
+  }
+  .dec__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    font-weight: 700;
+    line-height: var(--leading-heading);
+  }
+  .dec__text {
+    margin: 0;
+    padding: 0 0 28px;
+    max-width: 68ch;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  /* ---- Next project ---- */
+  .nextwrap {
+    max-width: 1192px;
+    margin-inline: auto;
+    padding: 120px var(--section-x) 128px;
+  }
+  .next {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 32px;
+    border-top: 1.5px solid var(--border);
+    color: var(--text-strong);
+    text-decoration: none;
+  }
+  .next__kicker {
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+  }
+  .next__title {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 7vw, 6.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .next__arrow {
+    display: flex;
+    flex: none;
+    color: var(--accent-text);
+    transition: transform 220ms var(--ease-out);
+  }
+  .peek {
+    position: absolute;
+    right: 0;
+    top: -150px;
+    width: 260px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 24px 48px rgb(0 0 0 / 0.5);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(16px) rotate(-3deg);
+    transition: opacity 220ms ease, transform 260ms var(--ease-out);
+  }
+  .peek :global(.peek__img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+  .peek__text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 10;
+    background: var(--surface-3);
+    color: var(--text-strong);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .back:hover {
+      transform: translateX(-3px);
+      background: var(--surface-4);
+    }
+    .next:hover .peek {
+      opacity: 1;
+      transform: translateY(-12px) rotate(-4deg) scale(1.14);
+    }
+    .next:hover .next__arrow {
+      transform: translateX(8px);
+    }
+  }
+  /* ---- On this page ---- */
+  .tocwrap {
+    position: fixed;
+    top: 20px;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .toc {
+    pointer-events: auto;
+    display: flex;
+    gap: 2px;
+    padding: 5px;
+    background: color-mix(in srgb, var(--surface-4) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+    font-size: var(--text-meta);
+    font-weight: 600;
+    animation: rise 0.6s var(--ease-out-expo) 0.3s both;
+  }
+  .toc a {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+  .toc a[aria-current='true'] {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  /* ---- Phones ---- */
+  @media (max-width: 720px) {
+    .toc {
+      display: none;
+    }
+    .back {
+      top: 12px;
+      left: 12px;
+    }
+    .intro {
+      padding: 112px 20px 56px;
+    }
+    .inner {
+      padding: 96px 20px;
+    }
+    .coverwrap {
+      padding: 16px;
+    }
+    .bar__to {
+      font-size: 2.5rem;
+    }
+    .nextwrap {
+      padding: 80px 20px 88px;
+    }
+    .peek {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rise,
+    .back,
+    .toc {
+      animation: fade 300ms ease both;
+    }
+    .cover {
+      animation: none;
+    }
+    .tilt,
+    .peek,
+    .next__arrow,
+    .back {
+      transition: none;
+    }
+    .cover__inner {
+      transform: none;
+    }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>

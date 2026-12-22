@@ -1,0 +1,156 @@
+---
+// Drawn covers for the two projects that have no screenshot (Brazil and SDK).
+// Copy is final text from the v3 reference.
+interface Props {
+  kind: 'brazil' | 'sdk';
+}
+const { kind } = Astro.props;
+const label =
+  kind === 'brazil'
+    ? 'Before: one global context. After: seven or more focused contexts.'
+    : 'The documents SDK rolled out step by step: WhatsApp, Facebook and Instagram first, then other web apps and in-app browsers.';
+const arrow = '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>';
+---
+
+<div class="diagram" role="img" aria-label={label}>
+  {kind === 'brazil' && (
+    <>
+      <div class="group">
+        <span class="tag">BEFORE</span>
+        <div class="box box--big">1 global context<small>every feature touched it</small></div>
+      </div>
+      <svg class="arrow" aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={arrow} />
+      <div class="group">
+        <span class="tag">AFTER</span>
+        <div class="grid4">
+          <div class="box box--hot">Context</div>
+          {[1, 2, 3, 4, 5, 6].map(() => <div class="box">Context</div>)}
+          <div class="box">+</div>
+        </div>
+        <span class="note">7+ focused contexts, one job each</span>
+      </div>
+    </>
+  )}
+  {kind === 'sdk' && (
+    <>
+      <div class="group">
+        <span class="tag">SDK</span>
+        <div class="box box--big box--hot">Documents SDK<small>camera ready in 4.5–6 s</small></div>
+      </div>
+      <svg class="arrow" aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={arrow} />
+      <div class="group">
+        <span class="tag">STEP 1</span>
+        <div class="stack">
+          <div class="box">WhatsApp</div>
+          <div class="box">Facebook</div>
+          <div class="box">Instagram</div>
+        </div>
+      </div>
+      <svg class="arrow" aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={arrow} />
+      <div class="group">
+        <span class="tag">STEP 2</span>
+        <div class="stack">
+          <div class="box">Other web apps</div>
+          <div class="box">In-app browsers</div>
+        </div>
+      </div>
+    </>
+  )}
+</div>
+
+<style>
+  .diagram {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(20px, 4vw, 64px);
+    padding: 32px;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    color: var(--text-strong);
+  }
+  .group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .tag {
+    font-size: var(--text-meta);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+  .note {
+    font-size: var(--text-label);
+    color: var(--text-muted);
+  }
+  .arrow {
+    flex: none;
+    color: var(--accent);
+  }
+  .box {
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface-3);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  .box--big {
+    padding: 20px 24px;
+    font-size: 1.125rem;
+    width: 250px;
+  }
+  .box--hot {
+    border: 2px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  small {
+    display: block;
+    margin-top: 4px;
+    font-size: var(--text-label);
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+  .grid4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    width: 360px;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 210px;
+  }
+  /* Narrow covers: the arrows would point nowhere once the groups wrap, so stack them calmly */
+  @media (max-width: 720px) {
+    .diagram {
+      aspect-ratio: auto;
+      padding: 28px 16px;
+      gap: 16px;
+      flex-direction: column;
+      flex-wrap: nowrap;
+    }
+    .arrow {
+      transform: rotate(90deg);
+      width: 32px;
+      height: 32px;
+    }
+    .box--big,
+    .grid4,
+    .stack {
+      width: min(100%, 300px);
+    }
+    .grid4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

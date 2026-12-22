@@ -1,6 +1,13 @@
 ---
 import { contact } from '../../data/profile';
 
+// On case study pages the chapter links point back to the home (base = '/') and Work stays highlighted.
+interface Props {
+  base?: string;
+  current?: string;
+}
+const { base = '', current } = Astro.props;
+
 // Chapter links need matching section ids on the page. Missing ids are simply never highlighted.
 const chapters = [
   { sec: 'home', label: 'Home', icon: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>' },
@@ -17,9 +24,9 @@ const links = [
 ];
 ---
 
-<nav class="dock" data-dock aria-label="Quick menu">
+<nav class="dock" data-dock data-current={current} aria-label="Quick menu">
   {chapters.map((c) => (
-    <a class="dock__item" href={`#${c.sec}`} data-dock-item data-sec={c.sec} aria-label={c.label} title={c.label}>
+    <a class="dock__item" href={`${base}#${c.sec}`} data-dock-item data-sec={c.sec} aria-current={c.sec === current ? 'true' : undefined} aria-label={c.label} title={c.label}>
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={c.icon} />
       <span class="dock__label">{c.label}</span>
     </a>

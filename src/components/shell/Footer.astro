@@ -1,0 +1,169 @@
+---
+import { contact } from '../../data/profile';
+
+// Footer panel: links + the name huge, cropped at the bottom, over an amber glow.
+// base = '/' on pages other than the home so chapter links go back to it.
+interface Props {
+  base?: string;
+}
+const { base = '' } = Astro.props;
+const site = [
+  { href: `${base}#about`, label: 'About' },
+  { href: `${base}#experience`, label: 'Experience' },
+  { href: `${base}#projects`, label: 'Work' },
+  { href: `${base}#contact`, label: 'Contact' },
+];
+const elsewhere = [
+  { href: contact.linkedin, label: 'LinkedIn', external: true },
+  { href: contact.github, label: 'GitHub', external: true },
+  { href: contact.cv, label: 'Download CV', download: true },
+];
+---
+
+<footer class="footer" data-panel>
+  <div class="row">
+    <div class="intro">
+      <p class="intro__title">Let's build something that lasts.</p>
+      <p>Frontend-first full stack engineer in Bogotá, working remotely.</p>
+    </div>
+    <nav class="cols" aria-label="Footer">
+      <div class="col">
+        <span class="col__title">Site</span>
+        {site.map((l) => <a href={l.href}>{l.label}</a>)}
+      </div>
+      <div class="col">
+        <span class="col__title">Elsewhere</span>
+        {elsewhere.map((l) => (
+          <a href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener noreferrer' : undefined} download={l.download ? '' : undefined}>{l.label}</a>
+        ))}
+      </div>
+    </nav>
+  </div>
+  <div class="legal">
+    <span>© {new Date().getFullYear()} Juan Diego Estupiñán · Built with Astro</span>
+    <a href="#top" data-back-top>Back to top</a>
+  </div>
+  <div class="glow" aria-hidden="true"></div>
+  <p class="name" aria-hidden="true">Juan Diego</p>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    display: block;
+    margin: 0 var(--panel-gap) 120px;
+    border-radius: var(--panel-radius);
+    overflow: clip;
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+    padding: 72px var(--section-x) 0;
+    transform-origin: 50% 0;
+  }
+  .footer[data-pre] {
+    transform: scale(0.96);
+    opacity: 0.35;
+  }
+  .footer[data-go] {
+    transition: transform var(--dur-panel) var(--ease-out-expo), opacity 420ms ease;
+  }
+  .row,
+  .legal {
+    position: relative;
+    z-index: 1;
+    max-width: var(--content-max);
+    margin-inline: auto;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 32px 64px;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 420px;
+  }
+  .intro p {
+    margin: 0;
+  }
+  .intro__title {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: var(--leading-heading);
+    color: var(--text-strong);
+  }
+  .cols {
+    display: flex;
+    gap: 56px;
+    flex-wrap: wrap;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .col__title {
+    color: var(--text-strong);
+    font-weight: 600;
+  }
+  .col a,
+  .legal a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--dur-ui) ease;
+  }
+  .col a:hover,
+  .legal a:hover {
+    color: var(--accent-text);
+  }
+  .legal {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: var(--text-label);
+  }
+  .glow {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 320px;
+    background: radial-gradient(60% 100% at 50% 100%, rgb(255 171 0 / 0.3), rgb(255 171 0 / 0) 70%);
+    pointer-events: none;
+  }
+  .name {
+    position: relative;
+    margin: 40px 0 0;
+    font-family: var(--font-display);
+    font-size: var(--text-display-xl);
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    font-weight: 700;
+    color: var(--paper-50);
+    text-align: center;
+    white-space: nowrap;
+    transform: translateY(18%);
+  }
+  @media (max-width: 720px) {
+    .footer {
+      margin: 0 8px 120px;
+      border-radius: var(--radius-lg);
+      padding: 56px 20px 0;
+    }
+    .name {
+      font-size: 21vw;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .footer[data-pre] {
+      transform: none;
+      opacity: 1;
+    }
+  }
+</style>

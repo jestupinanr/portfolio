@@ -9,9 +9,10 @@ import bannerPhoto from '../assets/images/profile.webp';
 interface Props {
 	title?: string;
 	description?: string;
+	page?: 'home' | 'case';
 }
 
-const { title = profile.siteTitle, description = profile.siteDescription } = Astro.props;
+const { title = profile.siteTitle, description = profile.siteDescription, page = 'home' } = Astro.props;
 const ogImage = new URL(bannerPhoto.src, Astro.url).toString();
 ---
 
@@ -47,7 +48,7 @@ const ogImage = new URL(bannerPhoto.src, Astro.url).toString();
 	<body>
 		<Preloader />
 		<slot />
-		<Dock />
+		<Dock base={page === 'case' ? '/' : ''} current={page === 'case' ? 'projects' : undefined} />
 		<LangPill />
 		<script>
 			import { initDock } from '../scripts/dock';
