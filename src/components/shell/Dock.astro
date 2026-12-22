@@ -63,7 +63,7 @@ const links = [
     box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
     transform: translateX(-50%);
     transform-origin: 50% 100%;
-    animation: dock-in 620ms var(--ease-out) 300ms both; /* delay moves after the preloader later */
+    animation: dock-in 620ms var(--ease-out) calc(var(--intro) + 0.4s) both;
   }
   .dock__item {
     display: flex;
@@ -175,7 +175,7 @@ const links = [
   }
   @media (prefers-reduced-motion: reduce) {
     .dock {
-      animation: dock-fade 300ms ease 300ms both;
+      animation: dock-fade 300ms ease calc(var(--intro) + 0.4s) both;
     }
     .dock :global(svg.is-hop) {
       animation: none;

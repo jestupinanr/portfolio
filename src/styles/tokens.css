@@ -84,6 +84,7 @@
   --dur-panel: 560ms;
   --dur-hero: 700ms;
   --dur-curtain: 1350ms;
+  --intro: 0s; /* entrance offset: becomes 0.9s while the preloader plays */
 }
 
 /* ---- Semantic roles: dark (default) ---- */
@@ -157,4 +158,9 @@ h3 {
 }
 p {
   text-wrap: pretty;
+}
+
+/* Preloader plays: hero, dock and pill wait for the curtain (set by the inline head script) */
+html[data-preloader] {
+  --intro: 0.9s;
 }
