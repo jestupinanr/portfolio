@@ -1,0 +1,76 @@
+<div class="lang" data-lang data-active="en" role="group" aria-label="Language">
+  <span class="lang__thumb" aria-hidden="true"></span>
+  <button type="button" data-set-lang="es" lang="es" aria-pressed="false">ES</button>
+  <button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button>
+</div>
+
+<style>
+  .lang {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 20;
+    display: flex;
+    padding: 5px;
+    background: color-mix(in srgb, var(--surface-4) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+    transform-origin: 100% 100%;
+    animation: lang-in 620ms var(--ease-out) 420ms both;
+  }
+  .lang__thumb {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    transition: transform 240ms var(--ease-out);
+  }
+  .lang[data-active='en'] .lang__thumb {
+    transform: translateX(40px);
+  }
+  button {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font: 700 var(--text-meta) / 1 var(--font-body);
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: color 200ms ease, transform 120ms var(--ease-out);
+  }
+  button:active {
+    transform: scale(0.94);
+  }
+  button[aria-pressed='true'] {
+    color: var(--on-accent);
+  }
+  @media (max-width: 560px) {
+    .lang {
+      top: 16px;
+      bottom: auto;
+      right: 16px;
+      transform-origin: 100% 0;
+    }
+  }
+  @keyframes lang-in {
+    0% { opacity: 0; transform: translateY(18px) scale(0.9); }
+    55% { opacity: 1; transform: translateY(0) scale(1.08); }
+    78% { transform: scale(0.98); }
+    100% { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lang { animation: lang-fade 300ms ease 420ms both; }
+    .lang__thumb { transition: none; }
+  }
+  @keyframes lang-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
