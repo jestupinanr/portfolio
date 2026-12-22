@@ -4,20 +4,35 @@ import Panel from '../shell/Panel.astro';
 // Manifesto copy is final (v3 reference). Words darken one by one on scroll;
 // amber tags (decorative, aria-hidden) are pinned to key words.
 type Tagged = { w: string; tag: string };
-const segments: (string | Tagged)[] = [
-  'Six years building production web apps. I take features from the database to the',
-  { w: 'interface,', tag: 'React · Next.js' },
-  'test them, ship them through',
-  { w: 'CI/CD', tag: 'GitHub Actions' },
-  'and keep them',
-  { w: 'fast.', tag: 'Lighthouse 32 → 84' },
-  'I',
-  { w: 'mentor', tag: 'Onboarding' },
-  'teammates, and I build things the next developer can understand.',
-];
-const words: Tagged[] = segments.flatMap((s) =>
-  typeof s === 'string' ? s.split(' ').map((w) => ({ w, tag: '' })) : [s],
-);
+const segmentsByLang: Record<'en' | 'es', (string | Tagged)[]> = {
+  en: [
+    'Six years building production web apps. I take features from the database to the',
+    { w: 'interface,', tag: 'React · Next.js' },
+    'test them, ship them through',
+    { w: 'CI/CD', tag: 'GitHub Actions' },
+    'and keep them',
+    { w: 'fast.', tag: 'Lighthouse 32 → 84' },
+    'I',
+    { w: 'mentor', tag: 'Onboarding' },
+    'teammates, and I build things the next developer can understand.',
+  ],
+  // Spanish draft for Juan's review. Both paragraphs are in the HTML; the page language shows one.
+  es: [
+    'Seis años construyendo aplicaciones web en producción. Llevo las funcionalidades de la base de datos a la',
+    { w: 'interfaz,', tag: 'React · Next.js' },
+    'las pruebo, las despliego con',
+    { w: 'CI/CD', tag: 'GitHub Actions' },
+    'y las mantengo',
+    { w: 'rápidas.', tag: 'Lighthouse 32 → 84' },
+    'Hago',
+    { w: 'mentoría', tag: 'Onboarding' },
+    'a mis compañeros y construyo cosas que el próximo desarrollador pueda entender.',
+  ],
+};
+const manifestos = (['en', 'es'] as const).map((lang) => ({
+  lang,
+  words: segmentsByLang[lang].flatMap((s) => (typeof s === 'string' ? s.split(' ').map((w) => ({ w, tag: '' })) : [s])) as Tagged[],
+}));
 const facts = [
   { k: 'Based in', v: 'Bogotá, Colombia · Remote' },
   { k: 'Languages', v: 'Spanish · English (B2)' },
@@ -27,17 +42,19 @@ const facts = [
 
 <Panel id="about" tone="paper" label="About">
   <div class="inner">
-    <p class="manifesto" data-manifesto>
-      {words.map((x, i) => (
-        <>
-          <span class="w" data-w>
-            {x.w}
-            {x.tag && <span class="tag" aria-hidden="true">{x.tag}</span>}
-          </span>
-          {i < words.length - 1 && ' '}
-        </>
-      ))}
-    </p>
+    {manifestos.map((m) => (
+      <p class="manifesto" data-manifesto lang={m.lang}>
+        {m.words.map((x, i) => (
+          <>
+            <span class="w" data-w>
+              {x.w}
+              {x.tag && <span class="tag" aria-hidden="true">{x.tag}</span>}
+            </span>
+            {i < m.words.length - 1 && ' '}
+          </>
+        ))}
+      </p>
+    ))}
     <dl class="facts">
       {facts.map((f) => (
         <div>
@@ -60,6 +77,15 @@ const facts = [
     /* "on" = fully inked word, "off" = word not yet reached by the scroll */
     --word-on: var(--on-paper);
     --word-off: color-mix(in srgb, var(--on-paper) 30%, var(--paper));
+  }
+  .manifesto[lang='es'] {
+    display: none;
+  }
+  :global(:root[lang='es']) .manifesto[lang='es'] {
+    display: block;
+  }
+  :global(:root[lang='es']) .manifesto[lang='en'] {
+    display: none;
   }
   .manifesto {
     margin: 0;

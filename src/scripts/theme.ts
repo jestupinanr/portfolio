@@ -1,10 +1,14 @@
 // Dark/light toggle (kept from the previous site). Initial value is set by the inline head script.
+import { esUi } from '../i18n/es';
+import { getLang } from './lang';
+
 export function initTheme() {
   const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
   if (!btn) return;
   const paint = () => {
     const light = document.documentElement.dataset.theme === 'light';
-    btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    const es = getLang() === 'es';
+    btn.setAttribute('aria-label', light ? (es ? esUi.toDark : 'Switch to dark theme') : es ? esUi.toLight : 'Switch to light theme');
     btn.setAttribute('aria-pressed', String(light));
   };
   paint();
@@ -18,4 +22,6 @@ export function initTheme() {
     }
     paint();
   });
+  document.addEventListener('langchange', paint);
+  return () => document.removeEventListener('langchange', paint);
 }

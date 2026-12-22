@@ -1,6 +1,7 @@
 ---
 import '../styles/fonts.css';
 import '../styles/tokens.css';
+import { ViewTransitions } from 'astro:transitions';
 import Dock from '../components/shell/Dock.astro';
 import LangPill from '../components/shell/LangPill.astro';
 import Preloader from '../components/home/Preloader.astro';
@@ -31,6 +32,7 @@ const ogImage = new URL(bannerPhoto.src, Astro.url).toString();
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		<ViewTransitions />
 		<script is:inline>
 			try {
 				var t = localStorage.getItem('theme');
@@ -51,22 +53,7 @@ const ogImage = new URL(bannerPhoto.src, Astro.url).toString();
 		<Dock base={page === 'case' ? '/' : ''} current={page === 'case' ? 'projects' : undefined} />
 		<LangPill />
 		<script>
-			import { initDock } from '../scripts/dock';
-			import { initLang } from '../scripts/lang';
-			import { initTheme } from '../scripts/theme';
-			import { initPanels } from '../scripts/panels';
-			import { initSmoothScroll } from '../scripts/smooth-scroll';
-			import { initMotion } from '../scripts/motion';
-			import { initAccordions } from '../scripts/accordion';
-			import { initStack } from '../scripts/stack';
-			initDock();
-			initLang();
-			initTheme();
-			initPanels();
-			initSmoothScroll();
-			initMotion();
-			initAccordions();
-			initStack();
+			import '../scripts/boot';
 		</script>
 	</body>
 </html>

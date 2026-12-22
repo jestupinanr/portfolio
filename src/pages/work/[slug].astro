@@ -73,7 +73,7 @@ const icon = (name?: string) => (name ? (simpleIcons as any)[name] : null);
     <Panel id="cover" tone="surface" label="Cover">
       <div class="coverwrap">
         <div class="tilt" data-tilt>
-          <div class="cover">
+          <div class="cover" transition:name={`cover-${project.id}`}>
             <div class="cover__inner" data-cover={d.cover.image ? 'image' : 'diagram'}>
               {d.cover.image ? (
                 <Image src={d.cover.image} alt={d.cover.alt ?? d.title} widths={[800, 1300, 1800]} sizes="(min-width: 1348px) 1300px, 100vw" loading="eager" class="cover__img" />

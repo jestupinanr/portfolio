@@ -22,6 +22,11 @@ export function initSmoothScroll() {
     lenis?.destroy();
     lenis = null;
   };
+  const onChange = () => (mq.matches ? stop() : start());
   if (!mq.matches) start();
-  mq.addEventListener('change', () => (mq.matches ? stop() : start()));
+  mq.addEventListener('change', onChange);
+  return () => {
+    mq.removeEventListener('change', onChange);
+    stop();
+  };
 }

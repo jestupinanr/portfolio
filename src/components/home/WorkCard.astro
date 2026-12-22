@@ -12,7 +12,7 @@ const stackLabel = data.cardStack.map((t) => t.name).join(', ');
 ---
 
 <a class="rcard" href={`/work/${project.id}`} data-stacks={data.stacks.join(' ')}>
-  <div class="media">
+  <div class="media" transition:name={`cover-${project.id}`}>
     <div class="par" data-par>
       {data.cover.image ? (
         <Image src={data.cover.image} alt={data.card.alt ?? data.cover.alt ?? ''} width={1080} widths={[540, 1080]} sizes="(max-width: 720px) 80vw, 540px" loading="lazy" decoding="async" />

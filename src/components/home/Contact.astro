@@ -1,0 +1,149 @@
+---
+import Panel from '../shell/Panel.astro';
+import { contact } from '../../data/profile';
+
+const links = [
+  { label: 'LinkedIn', href: contact.linkedin },
+  { label: 'GitHub', href: contact.github },
+  ...(contact.whatsapp ? [{ label: 'WhatsApp', href: contact.whatsapp }] : []),
+];
+---
+
+<Panel id="contact" tone="accent" label="Contact">
+  <div class="wrap">
+    <h2>Let's talk.</h2>
+    <div class="row">
+      <p>A role, a project, or just a hello. I reply within a day.</p>
+      <div class="actions">
+        <button class="copy" type="button" data-copy-email={contact.email} aria-label={`Copy email address ${contact.email}`}>
+          <span>{contact.email}</span>
+          <span class="copy__hint" data-copy-hint>Copy</span>
+        </button>
+        {links.map((l) => (
+          <a class="out" href={l.href} target="_blank" rel="noopener noreferrer">
+            {l.label}
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7" /><path d="M8 7h9v9" /></svg>
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="toast" role="status" aria-live="polite" data-copy-toast></div>
+  </div>
+</Panel>
+
+<style>
+  .wrap {
+    position: relative;
+    max-width: var(--content-max);
+    margin-inline: auto;
+    padding: var(--section-y) var(--section-x) 128px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-display-xl);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  p {
+    margin: 0;
+    max-width: 520px;
+    font-size: 1.25rem;
+    line-height: 1.55;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .copy {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 56px;
+    padding: 16px 22px;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--ink-700);
+    color: #fff;
+    font: 600 1rem var(--font-body);
+    cursor: pointer;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .copy:active {
+    transform: scale(0.97);
+  }
+  .copy__hint {
+    font-size: var(--text-meta);
+    color: var(--accent);
+  }
+  .out {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 20px;
+    border: 1.5px solid var(--ink-700);
+    border-radius: var(--radius-md);
+    color: var(--ink-700);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--dur-ui) ease, color var(--dur-ui) ease;
+  }
+  :global(.panel--accent) :focus-visible {
+    outline-color: var(--ink-700);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .out:hover {
+      background: var(--ink-700);
+      color: #fff;
+    }
+  }
+  .toast {
+    position: absolute;
+    left: 50%;
+    bottom: 56px;
+    padding: 12px 18px;
+    border-radius: var(--radius-sm);
+    background: var(--ink-700);
+    color: #fff;
+    font-size: var(--text-label);
+    font-weight: 600;
+    opacity: 0;
+    transform: translate(-50%, 8px);
+    transition: opacity var(--dur-ui) ease, transform var(--dur-ui) var(--ease-out);
+    pointer-events: none;
+  }
+  .toast[data-show] {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  @media (max-width: 720px) {
+    .wrap {
+      padding: 96px 20px 112px;
+    }
+    .toast {
+      bottom: 24px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .toast,
+    .copy {
+      transition: opacity var(--dur-ui) ease;
+      transform: translate(-50%, 0);
+    }
+    .copy {
+      transform: none;
+    }
+  }
+</style>
