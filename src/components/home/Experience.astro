@@ -1,0 +1,149 @@
+---
+import Panel from '../shell/Panel.astro';
+import Container from '../shell/Container.astro';
+import AccordionItem from '../shell/AccordionItem.astro';
+import { experienceEntries, experienceIntro } from '../../data/experience';
+---
+
+<Panel id="experience" tone="surface-2" label={experienceIntro.title}>
+  <Container>
+    <div class="stack">
+      <header class="head">
+        <h2>{experienceIntro.title}</h2>
+        <p>{experienceIntro.lede}</p>
+      </header>
+      <div class="list" data-accordion>
+        {experienceEntries.map((e, i) => (
+          <AccordionItem id={`exp-${e.id}`} open={i === 0}>
+            <Fragment slot="header">
+              <span class="years">{e.years}</span>
+              <span class="company">{e.company}</span>
+              <span class="role">
+                <span class="role__title">{e.headline}</span>
+                <span class="role__dates">{e.headlineDates}</span>
+              </span>
+            </Fragment>
+            <div class="body">
+              {e.roles.map((r) => (
+                <article class="card">
+                  <p class="card__top"><span>{r.title}</span><span class="card__dates">{r.dates}</span></p>
+                  <ul>{r.bullets.map((b) => <li>{b}</li>)}</ul>
+                </article>
+              ))}
+            </div>
+          </AccordionItem>
+        ))}
+      </div>
+    </div>
+  </Container>
+</Panel>
+
+<style>
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+    font-weight: 700;
+    color: var(--text-strong);
+  }
+  .head p {
+    margin: 0;
+    max-width: 360px;
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--border);
+  }
+  .years {
+    flex: 0 0 120px;
+    font-family: var(--font-display);
+    font-size: var(--text-body-lg);
+    font-weight: 700;
+    color: var(--accent-text);
+  }
+  .company {
+    flex: 1 1 240px;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .role {
+    flex: 0 1 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .role__title {
+    font-size: var(--text-body-lg);
+    font-weight: 600;
+  }
+  .role__dates {
+    font-size: var(--text-label);
+    color: var(--text-muted);
+  }
+  .body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 0 0 32px 144px;
+  }
+  .card {
+    flex: 1 1 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  .card__top {
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: var(--text-body);
+    font-weight: 700;
+  }
+  .card__dates {
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  ul {
+    margin: 0;
+    padding-left: 18px;
+    list-style: disc;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--text);
+  }
+  @media (max-width: 720px) {
+    .body {
+      padding-left: 0;
+    }
+  }
+</style>

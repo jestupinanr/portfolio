@@ -1,0 +1,106 @@
+---
+// One accordion row. Shared by Experience (home) and Key decisions (case studies).
+//   <div data-accordion> <AccordionItem id="x" open> <Fragment slot="header">...</Fragment> body </AccordionItem> </div>
+// Mechanics live in scripts/accordion.ts: one open at a time, grid-template-rows 0fr -> 1fr in 260ms.
+interface Props {
+  id: string;
+  open?: boolean;
+  level?: 'h3' | 'h4';
+}
+const { id, open = false, level = 'h3' } = Astro.props;
+const Heading = level;
+---
+
+<div class="acc" data-acc-item data-open={open ? '' : undefined}>
+  <Heading class="acc__h">
+    <button class="acc__btn" type="button" aria-expanded={open ? 'true' : 'false'} aria-controls={`${id}-panel`} id={`${id}-btn`}>
+      <slot name="header" />
+      <span class="acc__icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14" /><path d="M5 12h14" /></svg>
+      </span>
+    </button>
+  </Heading>
+  <div class="acc__panel" id={`${id}-panel`} role="region" aria-labelledby={`${id}-btn`}>
+    <div class="acc__clip" inert={!open}>
+      <slot />
+    </div>
+  </div>
+</div>
+
+<style>
+  .acc {
+    border-top: 1px solid var(--border);
+  }
+  .acc__h {
+    margin: 0;
+  }
+  .acc__btn {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 28px 0;
+    background: transparent;
+    border: 0;
+    color: var(--text-strong);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .acc__icon {
+    margin-left: auto;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-strong);
+    color: var(--accent-text);
+    transition: transform 240ms var(--ease-out), border-color var(--dur-ui) ease;
+  }
+  .acc[data-open] .acc__icon {
+    transform: rotate(45deg); /* + becomes x */
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .acc__btn:hover .acc__icon {
+      border-color: var(--accent);
+    }
+  }
+  .acc__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--dur-accordion) var(--ease-out);
+  }
+  .acc[data-open] .acc__panel {
+    grid-template-rows: 1fr;
+  }
+  .acc__clip {
+    overflow: hidden;
+    min-height: 0;
+  }
+  /* Phones: the icon pins to the top-right instead of wrapping onto its own empty row */
+  @media (max-width: 720px) {
+    .acc__btn {
+      position: relative;
+      gap: 8px;
+      padding: 24px 56px 24px 0;
+    }
+    .acc__icon {
+      position: absolute;
+      right: 0;
+      top: 20px;
+      width: 44px;
+      height: 44px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .acc__panel,
+    .acc__icon {
+      transition: none;
+    }
+  }
+</style>
