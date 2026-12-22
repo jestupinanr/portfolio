@@ -1,0 +1,26 @@
+---
+// Standard section inner: 160px / 48px padding, 1240px max, tighter on phones.
+interface Props {
+  narrow?: boolean; // text-led blocks
+  class?: string;
+}
+const { narrow = false, class: className } = Astro.props;
+---
+
+<div class:list={['container', narrow && 'container--narrow', className]}><slot /></div>
+
+<style>
+  .container {
+    max-width: var(--content-max);
+    margin-inline: auto;
+    padding: var(--section-y) var(--section-x);
+  }
+  .container--narrow {
+    max-width: 920px;
+  }
+  @media (max-width: 720px) {
+    .container {
+      padding: 96px 20px;
+    }
+  }
+</style>

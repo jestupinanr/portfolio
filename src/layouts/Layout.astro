@@ -1,7 +1,8 @@
 ---
 import '../styles/fonts.css';
 import '../styles/tokens.css';
-import Navbar from '../components/Navbar';
+import Dock from '../components/shell/Dock.astro';
+import LangPill from '../components/shell/LangPill.astro';
 import { profile } from '../data/profile';
 import bannerPhoto from '../assets/images/profile.webp';
 interface Props {
@@ -32,6 +33,7 @@ const ogImage = new URL(bannerPhoto.src, Astro.url).toString();
 			try {
 				var t = localStorage.getItem('theme');
 				document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+				document.documentElement.lang = localStorage.getItem('lang') === 'es' ? 'es' : 'en';
 			} catch (e) {
 				document.documentElement.dataset.theme = 'dark';
 			}
@@ -39,7 +41,18 @@ const ogImage = new URL(bannerPhoto.src, Astro.url).toString();
 	</head>
 	<body>
 		<slot />
-		<Navbar client:load />
+		<Dock />
+		<LangPill />
+		<script>
+			import { initDock } from '../scripts/dock';
+			import { initLang } from '../scripts/lang';
+			import { initTheme } from '../scripts/theme';
+			import { initPanels } from '../scripts/panels';
+			initDock();
+			initLang();
+			initTheme();
+			initPanels();
+		</script>
 	</body>
 </html>
 <style is:global>
