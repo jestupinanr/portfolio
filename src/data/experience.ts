@@ -1,4 +1,5 @@
-// Experience copy from the approved v3 reference (design-reference/MainV3.html).
+// Experience facts come from src/data/profile.ts (the source of truth for dates and bullets);
+// layout and the section copy come from the approved v3 reference.
 // Text in [BRACKETS] is a placeholder for Juan to fill: keep it visible, never invent a replacement.
 export interface ExperienceRole {
   title: string;
@@ -28,22 +29,23 @@ export const experienceEntries: ExperienceEntry[] = [
     headlineDates: 'Jul 2024 – Oct 2026 · promoted',
     roles: [
       {
-        title: 'Software Engineer',
-        dates: 'May 2025 – Oct 2026',
+        title: 'Software Engineer · promoted',
+        dates: 'Jun 2025 – Oct 2026',
         bullets: [
-          'Led an architecture refactor: split one global context into 7+ focused contexts, from planning to delivery',
-          'Built the webhooks configuration panel and validation-creation changes in the Brazil dashboard',
-          'Created GitHub Actions pipelines for quality, security and size checks, and deploys to DEV, UAT and production',
-          'Cut camera startup from ~10s to 4.5–6s with SDK preloading',
-          'Onboarded every new teammate up to their first production release',
+          'Delivered full stack features from database to UI (per-country settings for Mexico and Brazil, process creation with email notifications, configurable privacy and help URLs).',
+          'Built a webhooks configuration panel so clients could manage their own webhooks, plus the backend endpoint that returns its configuration.',
+          'Created GitHub Actions pipelines for code quality, security vulnerabilities and file size checks, and deployments to DEV, UAT and production.',
+          'Led a frontend architecture refactor of the most-used client portal (7 focused state modules, legacy code removed).',
+          'Cut camera startup in the identity verification flow from ~10s to 4.5–6s on most tested devices.',
+          'Mentored and onboarded every new engineer on the team.',
         ],
       },
       {
-        title: 'Frontend Engineer · promoted',
+        title: 'Frontend Engineer',
         dates: 'Jul 2024 – May 2025',
         bullets: [
-          'Migrated Dashboard 3.0 from React to Next.js (12 screens, ~80–90% of the work): Lighthouse 32 → 84 desktop, 33 → 88 mobile',
-          'Used Mixpanel and Sentry to find and fix errors, improving photo quality and device support',
+          'Migrated Dashboard 3.0 (client dashboard for Mexico) from React to Next.js, doing about 80–90% of the implementation.',
+          'Improved Lighthouse Performance from 32 to 84 (desktop) and 33 to 88 (mobile).',
         ],
       },
     ],
@@ -59,11 +61,9 @@ export const experienceEntries: ExperienceEntry[] = [
         title: 'Software Developer',
         dates: 'Mar 2022 – May 2024',
         bullets: [
-          'Built e-commerce with payment gateway, product management and content editing',
-          'Built an internal client dashboard with products, areas, statistics and real-time sales',
-          'Built the full frontend of a web game for a candy company',
-          'Led an internal project: AI auto-replies to social media messages with the OpenAI API',
-          'Integrated HubSpot, S3, Cognito and Google Auth',
+          'Built e-commerce platforms, ERP systems and internal tools with React, TypeScript, Next.js, Node.js and NestJS.',
+          'Integrated AWS (S3, Cognito), HubSpot, Google Authentication and payment gateways.',
+          'Led an internal AI project that automatically answered social media messages (launch postponed before it went live).',
         ],
       },
     ],
@@ -73,12 +73,19 @@ export const experienceEntries: ExperienceEntry[] = [
     years: '2019 – 22',
     company: 'UAN',
     headline: 'Intern → Junior Developer',
-    headlineDates: 'Jul 2019 – Mar 2022',
+    headlineDates: 'Jul 2019 – Apr 2022',
     roles: [
       {
-        title: 'Intern → Junior Developer',
-        dates: 'Jul 2019 – Mar 2022',
-        bullets: ['[ADD 1–2 HIGHLIGHTS]', 'Worked with Sybase databases'],
+        title: 'Junior Developer',
+        dates: 'Feb 2020 – Apr 2022',
+        bullets: [
+          'Maintained and improved university web applications (JavaScript, jQuery, Bootstrap, JSP).',
+        ],
+      },
+      {
+        title: 'Software Development Intern',
+        dates: 'Jul 2019 – Dec 2019',
+        bullets: ['Technical documentation, UML diagrams, JSP/jQuery support.'],
       },
     ],
   },
