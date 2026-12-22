@@ -134,6 +134,93 @@ function initWork() {
   };
 }
 
+// Case study pages: cover parallax + tilt toward the mouse, result bars that grow once.
+function initCase() {
+  const root = document.querySelector<HTMLElement>('[data-case]');
+  if (!root) return;
+  const cleanups: Array<() => void> = [];
+
+  // Cover drifts a little against the scroll
+  const cover = root.querySelector<HTMLElement>('[data-cover]');
+  if (cover && cover.dataset.cover === 'image') {
+    gsap.fromTo(
+      cover,
+      { y: -32, scale: 1.08 },
+      { y: 32, scale: 1.08, ease: 'none', scrollTrigger: { trigger: cover.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } },
+    );
+  }
+
+  // Tilt a few degrees toward the mouse (fine pointers only)
+  const tilt = root.querySelector<HTMLElement>('[data-tilt]');
+  if (tilt && fine()) {
+    const move = (ev: PointerEvent) => {
+      if (ev.pointerType !== 'mouse') return;
+      const b = tilt.getBoundingClientRect();
+      const x = (ev.clientX - b.left) / b.width - 0.5;
+      const y = (ev.clientY - b.top) / b.height - 0.5;
+      tilt.style.transform = `perspective(1600px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
+    };
+    const leave = () => { tilt.style.transform = ''; };
+    tilt.addEventListener('pointermove', move);
+    tilt.addEventListener('pointerleave', leave);
+    cleanups.push(() => {
+      tilt.removeEventListener('pointermove', move);
+      tilt.removeEventListener('pointerleave', leave);
+      leave();
+    });
+  }
+
+  // Result bars: start at the old value, grow to the new one once when in view. No JS = final state.
+  const results = root.querySelector<HTMLElement>('[data-results]');
+  const bars = Array.from(results?.querySelectorAll<HTMLElement>('[data-bar]') ?? []);
+  if (results && bars.length) {
+    const nums = Array.from(results.querySelectorAll<HTMLElement>('[data-count]'));
+    bars.forEach((b) => gsap.set(b, { scaleX: Number(b.dataset.start), transformOrigin: '0 50%' }));
+    nums.forEach((n) => { n.textContent = n.dataset.from ?? ''; });
+    ScrollTrigger.create({
+      trigger: results,
+      start: 'top 75%',
+      once: true,
+      onEnter: () => {
+        bars.forEach((b, i) => {
+          const n = nums[i];
+          const from = Number(n?.dataset.from);
+          const to = Number(n?.dataset.to);
+          const v = { k: 0 };
+          const tl = gsap.timeline({ delay: i * 0.12 });
+          tl.to(b, { scaleX: 1, duration: 1.1, ease: 'power3.out' }, 0);
+          if (n) {
+            tl.to(v, { k: 1, duration: 1.1, ease: 'power3.out', onUpdate: () => { n.textContent = String(Math.round(from + (to - from) * v.k)); } }, 0);
+          }
+          tl.set(b, { clearProps: 'transform' });
+        });
+      },
+    });
+  }
+
+  return () => cleanups.forEach((fn) => fn());
+}
+
+// "On this page" pill: highlight the section in view. Navigation aid, so it also runs with reduced motion.
+function initToc() {
+  const root = document.querySelector<HTMLElement>('[data-case]');
+  if (!root) return;
+  const links = Array.from(root.querySelectorAll<HTMLElement>('[data-toc-link]'));
+  for (const a of links) {
+    const sec = document.getElementById(a.dataset.tocLink ?? '');
+    if (!sec) continue;
+    ScrollTrigger.create({
+      trigger: sec,
+      start: 'top 40%',
+      end: 'bottom 40%',
+      onToggle: (self) => {
+        if (self.isActive) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      },
+    });
+  }
+}
+
 function showStill() {
   // Reduced motion: static collage, the three phrases stacked, nothing moves.
   document.querySelector('[data-hero-phrases]')?.setAttribute('data-still', '');
@@ -146,5 +233,7 @@ export function initMotion() {
     return initAbout();
   });
   mm.add('(prefers-reduced-motion: no-preference) and (min-width: 721px)', initWork);
+  mm.add('(prefers-reduced-motion: no-preference)', initCase);
+  mm.add('(min-width: 0px)', initToc);
   mm.add('(prefers-reduced-motion: reduce)', showStill);
 }
