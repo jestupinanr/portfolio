@@ -3,6 +3,7 @@ import '../styles/fonts.css';
 import '../styles/tokens.css';
 import Dock from '../components/shell/Dock.astro';
 import LangPill from '../components/shell/LangPill.astro';
+import Preloader from '../components/home/Preloader.astro';
 import { profile } from '../data/profile';
 import bannerPhoto from '../assets/images/profile.webp';
 interface Props {
@@ -34,12 +35,17 @@ const ogImage = new URL(bannerPhoto.src, Astro.url).toString();
 				var t = localStorage.getItem('theme');
 				document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
 				document.documentElement.lang = localStorage.getItem('lang') === 'es' ? 'es' : 'en';
+				if (!sessionStorage.getItem('jd-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+					document.documentElement.dataset.preloader = '';
+					sessionStorage.setItem('jd-intro', '1');
+				}
 			} catch (e) {
 				document.documentElement.dataset.theme = 'dark';
 			}
 		</script>
 	</head>
 	<body>
+		<Preloader />
 		<slot />
 		<Dock />
 		<LangPill />
@@ -49,11 +55,13 @@ const ogImage = new URL(bannerPhoto.src, Astro.url).toString();
 			import { initTheme } from '../scripts/theme';
 			import { initPanels } from '../scripts/panels';
 			import { initSmoothScroll } from '../scripts/smooth-scroll';
+			import { initMotion } from '../scripts/motion';
 			initDock();
 			initLang();
 			initTheme();
 			initPanels();
 			initSmoothScroll();
+			initMotion();
 		</script>
 	</body>
 </html>
@@ -99,7 +107,7 @@ const ogImage = new URL(bannerPhoto.src, Astro.url).toString();
 	html {
 		font-family: 'Poppins';
     	/* background: var(--color-background); */
-		background: var(--page-bg);
+		background: var(--ground);
 	}
 	code {
 		font-family:

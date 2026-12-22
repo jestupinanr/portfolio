@@ -18,7 +18,7 @@
     border-radius: var(--radius-md);
     box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
     transform-origin: 100% 100%;
-    animation: lang-in 620ms var(--ease-out) 420ms both;
+    animation: lang-in 620ms var(--ease-out) calc(var(--intro) + 0.52s) both;
   }
   .lang__thumb {
     position: absolute;
@@ -66,7 +66,7 @@
     100% { opacity: 1; transform: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .lang { animation: lang-fade 300ms ease 420ms both; }
+    .lang { animation: lang-fade 300ms ease calc(var(--intro) + 0.52s) both; }
     .lang__thumb { transition: none; }
   }
   @keyframes lang-fade {

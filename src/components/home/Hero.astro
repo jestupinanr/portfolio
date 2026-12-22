@@ -1,0 +1,342 @@
+---
+import { Image } from 'astro:assets';
+import { siReact, siNextdotjs, siTypescript, siNodedotjs, siNestjs, siPostgresql } from 'simple-icons';
+import Panel from '../shell/Panel.astro';
+import { profile } from '../../data/profile';
+
+import dashboard from '../../assets/projects/dashboard-3.webp';
+import truf from '../../assets/projects/truf.webp';
+import biomedical from '../../assets/projects/biomedical-endowment.webp';
+import winis from '../../assets/projects/winis.webp';
+import ebloqs from '../../assets/projects/ebloqs.webp';
+import gws from '../../assets/projects/gws-erp.webp';
+import trufAdmin from '../../assets/projects/truf-admin.webp';
+import aiReplies from '../../assets/projects/ai-social-replies.webp';
+
+// Depth layout copied from the v3 reference: x, y, z in px (camera flies along -z).
+const shots = [
+  { img: dashboard, w: 300, x: -520, y: -170, z: -150 },
+  { img: truf, w: 280, x: 500, y: 150, z: -330 },
+  { img: biomedical, w: 300, x: 470, y: -220, z: -620 },
+  { img: winis, w: 280, x: -500, y: 190, z: -820 },
+  { img: ebloqs, w: 300, x: -170, y: -260, z: -1100 },
+  { img: gws, w: 300, x: 250, y: 240, z: -1350 },
+  { img: trufAdmin, w: 280, x: -360, y: 40, z: -1650 },
+  { img: aiReplies, w: 280, x: 380, y: -40, z: -1900 },
+];
+const logos = [
+  { icon: siReact, color: `#${siReact.hex}`, x: -260, y: -300, z: -480 },
+  { icon: siNextdotjs, color: '#ffffff', x: 640, y: 40, z: -760 },
+  { icon: siTypescript, color: `#${siTypescript.hex}`, x: -640, y: -40, z: -1020 },
+  { icon: siNodedotjs, color: `#${siNodedotjs.hex}`, x: 140, y: 300, z: -1260 },
+  { icon: siNestjs, color: `#${siNestjs.hex}`, x: -120, y: -330, z: -1560 },
+  { icon: siPostgresql, color: `#${siPostgresql.hex}`, x: 600, y: -300, z: -1820 },
+];
+const phrases = [
+  { accent: 'built', main: 'IDEAS,', accentFirst: false },
+  { accent: 'into', main: 'INTERFACES', accentFirst: true },
+  { accent: 'that', main: 'LAST.', accentFirst: true },
+];
+---
+
+<Panel id="home" label="Introduction">
+  <div class="track" data-hero>
+    <div class="stage" data-hero-stage>
+      <div class="world" data-hero-world aria-hidden="true">
+        {logos.map((l) => (
+          <div class="tile" style={`transform: translate3d(${l.x}px, ${l.y}px, ${l.z}px); color: ${l.color}`}>
+            <svg viewBox="0 0 24 24" width="44" height="44" fill="currentColor"><path d={l.icon.path} /></svg>
+          </div>
+        ))}
+        {shots.map((s) => (
+          <div class="shot" style={`width: ${s.w}px; margin-left: -${s.w / 2}px; margin-top: -${Math.round((s.w * 10) / 16 / 2)}px; transform: translate3d(${s.x}px, ${s.y}px, ${s.z}px)`}>
+            <Image src={s.img} alt="" width={s.w * 2} widths={[s.w, s.w * 2]} sizes={`${s.w}px`} loading="lazy" decoding="async" />
+          </div>
+        ))}
+      </div>
+      <div class="pool" aria-hidden="true"></div>
+
+      <div class="content">
+        <p class="identity intro" style="--d: 0.1s">
+          <span class="dot" aria-hidden="true"></span>{profile.name} · Frontend-first full stack engineer
+        </p>
+
+        <h1>
+          <span class="sr-only">Ideas, built into interfaces that last.</span>
+          <span class="phrases" data-hero-phrases aria-hidden="true">
+            {phrases.map((p, i) => (
+              <span class="phrase" data-phrase={i} style={i === 0 ? '' : 'opacity: 0'}>
+                {i === 0 ? (
+                  <>
+                    <span class="mask"><span class="word" style="--i: 0">{p.main}</span></span>
+                    <span class="mask"><span class="word accent" style="--i: 1">{p.accent}</span></span>
+                  </>
+                ) : (
+                  <>
+                    <span class="accent">{p.accent}</span>
+                    <span>{p.main}</span>
+                  </>
+                )}
+              </span>
+            ))}
+          </span>
+        </h1>
+
+        <div class="ctas intro" style="--d: 0.4s">
+          <a class="btn btn--primary" href="#projects">
+            See my work
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+          </a>
+          <a class="btn btn--ghost" href="#contact">Let's talk</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Panel>
+
+<style>
+  /*
+    The hero is a cinematic stage: it stays dark in both themes, so it uses the raw ink palette
+    and white text rather than the semantic (theme-switching) roles.
+  */
+  .track {
+    --stage-h: min(780px, calc(100svh - 32px));
+    position: relative;
+    height: calc(var(--stage-h) + 720px); /* 720px of scroll = the flight through the tunnel */
+    background: var(--ink-800);
+  }
+  .stage {
+    position: sticky;
+    top: var(--panel-gap);
+    height: var(--stage-h);
+    border-radius: var(--panel-radius);
+    overflow: hidden;
+    perspective: 900px;
+    perspective-origin: 50% 50%;
+    color: #fff;
+    background:
+      radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.5px) 0 0 / 24px 24px,
+      radial-gradient(1100px 360px at 50% 118%, rgb(255 171 0 / 0.24), rgb(255 171 0 / 0) 70%),
+      radial-gradient(900px 520px at 50% 55%, #2c2c34, var(--ink-800) 70%);
+  }
+  .world {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+  .tile,
+  .shot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+  }
+  .tile {
+    width: 92px;
+    height: 92px;
+    margin: -46px 0 0 -46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 24px;
+    background: var(--ink-700);
+    border: 1px solid var(--ink-500);
+    box-shadow: 0 24px 48px rgb(0 0 0 / 0.45);
+  }
+  .shot {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--ink-500);
+    box-shadow: 0 30px 60px rgb(0 0 0 / 0.45);
+  }
+  .shot :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: 50% 0;
+    background: var(--ink-500);
+  }
+  /* Soft dark pool behind the headline for contrast */
+  .pool {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(52% 34% at 50% 50%, rgb(20 20 24 / 0.88) 0%, rgb(20 20 24 / 0.62) 45%, rgb(20 20 24 / 0) 100%);
+  }
+  .content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    padding: 48px 24px 56px;
+    box-sizing: border-box;
+  }
+  .identity {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 16px;
+    font-size: var(--text-label);
+    color: #fff;
+    background: rgb(26 26 31 / 0.75);
+    border: 1px solid var(--ink-500);
+    border-radius: var(--radius-pill);
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green-500);
+    animation: pulse 2.2s ease-out infinite;
+  }
+  h1 {
+    margin: 0;
+    width: 100%;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .phrases {
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 5.25rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 2px 24px rgb(10 10 12 / 0.85), 0 1px 3px rgb(10 10 12 / 0.6);
+  }
+  .phrase {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0 0.28em;
+    will-change: opacity, transform, filter;
+  }
+  .accent {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    color: var(--amber-500);
+  }
+  .mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding: 0.06em 0.04em 0.1em;
+  }
+  .word {
+    display: inline-block;
+    animation: word-up 720ms var(--ease-out-expo) calc(var(--intro) + 0.1s + var(--i) * 80ms) both;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .intro {
+    animation: rise var(--dur-hero) var(--ease-out-expo) calc(var(--intro) + var(--d, 0s)) both;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 15px 26px;
+    border-radius: var(--radius-sm);
+    font: 600 var(--text-body) / 1 var(--font-body);
+    text-decoration: none;
+    transition: background-color var(--dur-ui) ease, transform 120ms var(--ease-out), border-color var(--dur-ui) ease;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn--primary {
+    background: var(--amber-500);
+    color: var(--ink-700);
+  }
+  .btn--ghost {
+    padding: 13.5px 26px;
+    border: 1.5px solid var(--gray-700);
+    color: #fff;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn--primary:hover {
+      background: var(--amber-400);
+    }
+    .btn--ghost:hover {
+      border-color: var(--gray-300);
+    }
+  }
+  /* Phones: no 3D, just the text */
+  @media (max-width: 720px) {
+    .world {
+      display: none;
+    }
+    .track {
+      --stage-h: min(640px, calc(100svh - 24px));
+    }
+    .stage {
+      top: 8px;
+      border-radius: var(--radius-lg);
+    }
+    .pool {
+      display: none;
+    }
+  }
+  /* Reduced motion: the three parts stack, everything is visible */
+  :global([data-hero-phrases][data-still]) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12em;
+  }
+  :global([data-hero-phrases][data-still] .phrase) {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+  @keyframes word-up {
+    from { transform: translateY(105%); }
+    to { transform: none; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgb(57 203 54 / 0.55); }
+    70% { box-shadow: 0 0 0 8px rgb(57 203 54 / 0); }
+    100% { box-shadow: 0 0 0 0 rgb(57 203 54 / 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dot {
+      animation: none;
+    }
+    .word,
+    .intro {
+      animation-name: fade;
+      animation-duration: 300ms;
+    }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>

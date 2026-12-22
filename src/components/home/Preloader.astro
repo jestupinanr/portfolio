@@ -1,0 +1,49 @@
+---
+// "JD" drawn in amber, then the curtain lifts (~1.35s). First visit only:
+// the inline head script in Layout sets <html data-preloader> when it should play.
+---
+
+<div class="curtain" data-curtain aria-hidden="true">
+  <svg width="150" height="110" viewBox="0 0 150 110" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path class="draw" pathLength="260" d="M14 12H62M46 12V72Q46 98 18 94"></path>
+    <path class="draw" pathLength="260" style="animation-delay: 0.25s" d="M82 12V98H100Q138 98 138 55Q138 12 100 12Z"></path>
+  </svg>
+</div>
+
+<script>
+  const el = document.querySelector<HTMLElement>('[data-curtain]');
+  el?.addEventListener('animationend', (e) => {
+    if ((e.target as HTMLElement) === el) el.remove();
+  });
+</script>
+
+<style>
+  .curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+    pointer-events: none;
+  }
+  :global(html[data-preloader]) .curtain {
+    display: flex;
+    transform: translateY(-100%);
+    animation: curtain var(--dur-curtain) var(--ease-curtain) both;
+  }
+  .draw {
+    stroke-dasharray: 260;
+    stroke-dashoffset: 0;
+    animation: draw 700ms var(--ease-in-out) both;
+  }
+  @keyframes curtain {
+    0%, 64% { transform: none; }
+    100% { transform: translateY(-100%); }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 260; }
+    to { stroke-dashoffset: 0; }
+  }
+</style>
