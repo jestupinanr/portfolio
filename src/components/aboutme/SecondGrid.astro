@@ -1,8 +1,7 @@
 ---
 import linkedin from "../../assets/icons/linkedin-v2.svg";
 import github from "../../assets/icons/github-v2.svg";
-import { contact, skills, toolLabels } from "../../data/profile";
-import { toolIcons } from "../../data/icons";
+import { contact } from "../../data/profile";
 
 const links = [
   { name: "LinkedIn", href: contact.linkedin, icon: linkedin },
@@ -27,21 +26,5 @@ const links = [
         </a>
       ))}
     </div>
-  </div>
-
-  <!-- tools -->
-  <div class="grid grid-cols-5 gap-3 lg:gap-6">
-    {skills.map((tool) => (
-      <div
-        class="bg-primary rounded-[20px] flex justify-center items-center py-4 px-1 drop-shadow"
-        title={toolLabels[tool]}
-      >
-        <img
-          src={toolIcons[tool].src}
-          alt={toolLabels[tool]}
-          class="w-6 h-6 lg:w-9 lg:h-9"
-        />
-      </div>
-    ))}
   </div>
 </div>

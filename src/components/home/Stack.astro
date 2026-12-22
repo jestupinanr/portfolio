@@ -1,0 +1,251 @@
+---
+import * as simpleIcons from 'simple-icons';
+import Panel from '../shell/Panel.astro';
+import Container from '../shell/Container.astro';
+import { stackCards, stackIntro } from '../../data/stack';
+
+// Hover paints a chip's icon in its brand color, only if the brand reads on that chip (>= 3:1).
+const lum = (hex: string) => {
+  const c = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+const contrast = (a: string, b: string) => {
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+// Card chip tone: chips are dark on the light/amber cards, light on the dark ones.
+const chipTone = { front: 'dark', back: 'light', data: 'dark', tool: 'light' } as const;
+const chipBg = { dark: '212128', light: 'F4F1EA' } as const;
+const brand = (icon: string | undefined, tone: 'dark' | 'light') => {
+  const i = icon ? (simpleIcons as any)[icon] : null;
+  if (!i) return null;
+  return contrast(i.hex, chipBg[tone]) >= 3 ? `#${i.hex}` : null;
+};
+---
+
+<Panel id="skills" label="Stack">
+  <Container>
+    <div class="stack">
+      <header class="head">
+        <h2>{stackIntro.title} <span>{stackIntro.accent}</span></h2>
+        <p>{stackIntro.lede}</p>
+      </header>
+
+      <div class="rig">
+        <div class="wire" aria-hidden="true"></div>
+        <ul class="cards">
+          {stackCards.map((c, i) => (
+            <li class="hang" style={`--delay: ${i * 0.7}s`}>
+              <span class="string" aria-hidden="true"></span>
+              <button class={`card card--${c.key}`} type="button" data-stack-pick={c.key} aria-pressed="false">
+                <span class="card__top">
+                  <span class="card__title">{c.title}</span>
+                  <span class="dot" aria-hidden="true"></span>
+                </span>
+                <span class="card__blurb">{c.blurb}</span>
+                <span class="chips">
+                  {c.techs.map((t) => {
+                    const icon = t.icon ? (simpleIcons as any)[t.icon] : null;
+                    const b = brand(t.icon, chipTone[c.key]);
+                    return (
+                      <span class="chip" style={b ? `--b: ${b}` : undefined}>
+                        {icon && (
+                          <svg class="si" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d={icon.path} /></svg>
+                        )}
+                        {t.name}
+                      </span>
+                    );
+                  })}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Container>
+</Panel>
+
+<style>
+  /* Card colors are fixed per card (not theme roles) so the chip contrast stays predictable */
+  :global(:root[data-theme='light']) #skills {
+    background: var(--paper-100);
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  h2 {
+    margin: 0;
+    max-width: 640px;
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+    font-weight: 700;
+    color: var(--text-strong);
+  }
+  h2 span {
+    color: var(--accent-text);
+  }
+  .head p {
+    margin: 0;
+    max-width: 360px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+  .rig {
+    position: relative;
+    padding-top: 8px;
+  }
+  .wire {
+    position: absolute;
+    left: -24px;
+    right: -24px;
+    top: 8px;
+    height: 1.5px;
+    background: var(--border-strong);
+  }
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0 20px;
+  }
+  .hang {
+    flex: 1 1 240px;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: 50% 0;
+    animation: sway 5.5s ease-in-out var(--delay) infinite;
+  }
+  .string {
+    display: block;
+    width: 1.5px;
+    height: 56px;
+    background: var(--border-strong);
+  }
+  .card {
+    --ink: var(--ink-700);
+    --chip-bg: var(--ink-700);
+    --chip-fg: #fff;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px;
+    border: 2px solid transparent;
+    border-radius: 18px;
+    font: inherit;
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+    transform-origin: 50% -56px;
+    transition: transform 260ms var(--ease-out), border-color 200ms ease;
+  }
+  .card--front { background: var(--paper-50); }
+  .card--back { background: var(--ink-500); --ink: #fff; --chip-bg: var(--paper-50); --chip-fg: var(--ink-700); }
+  .card--data { background: var(--amber-500); }
+  .card--tool { background: var(--ink-600); --ink: #fff; --chip-bg: var(--paper-50); --chip-fg: var(--ink-700); }
+  .card[aria-pressed='true'] {
+    border-color: var(--text-strong);
+  }
+  .card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .card__title {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    transition: background-color 200ms ease;
+  }
+  .card[aria-pressed='true'] .dot {
+    background: var(--ink);
+  }
+  .card__blurb {
+    font-size: var(--text-label);
+    line-height: 1.55;
+    opacity: 0.85;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: var(--radius-pill);
+    background: var(--chip-bg);
+    color: var(--chip-fg);
+    font-size: var(--text-meta);
+    font-weight: 500;
+  }
+  .si {
+    opacity: 0.9;
+    transition: color 260ms ease, opacity 260ms ease;
+  }
+  .card:hover .chip .si,
+  .card:focus-visible .chip .si {
+    color: var(--b, currentColor);
+    opacity: 1;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover {
+      transform: rotate(3deg) translateY(4px);
+    }
+  }
+  @media (max-width: 720px) {
+    .hang {
+      flex-basis: 100%;
+      max-width: none;
+    }
+    .wire {
+      left: 0;
+      right: 0;
+    }
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-1.4deg); }
+    50% { transform: rotate(1.4deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hang {
+      animation: none;
+    }
+    .card,
+    .si {
+      transition: none;
+    }
+    .card:hover {
+      transform: none;
+    }
+  }
+</style>
