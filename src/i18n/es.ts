@@ -272,6 +272,7 @@ export const es: Record<string, string> = {
   "A small configurator for piece, color and size that writes a ready message to copy and paste into the JLEG chat.": "Un pequeño configurador de pieza, color y talla que escribe un mensaje listo para copiar y pegar en el chat de JLEG.",
   "One page, in Spanish": "Una sola página, en español",
   "A single landing page for men, women and the baggy jogger, with the process from fabrics to prototype to inventory.": "Una sola landing page para hombre, mujer y el jogger baggy, con el proceso de telas, prototipo e inventario.",
+  "Visit the live site": "Visitar el sitio en vivo",
 };
 
 export const esPatterns: Array<[RegExp, string]> = [

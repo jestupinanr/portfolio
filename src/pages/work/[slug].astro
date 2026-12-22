@@ -55,6 +55,12 @@ const icon = (name?: string) => (name ? (simpleIcons as any)[name] : null);
             <div><dt>{m.label}</dt><dd>{m.value}</dd></div>
           ))}
         </dl>
+        {d.liveUrl && (
+          <a class="live rise" style="--d: 0.23s" href={d.liveUrl} target="_blank" rel="noopener noreferrer">
+            Visit the live site
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7" /><path d="M8 7h9v9" /></svg>
+          </a>
+        )}
         <ul class="chips rise" style="--d: 0.26s" aria-label="Stack">
           {d.stack.map((t) => {
             const ic = icon(t.icon);
@@ -338,6 +344,28 @@ const icon = (name?: string) => (name ? (simpleIcons as any)[name] : null);
     font-size: 1rem;
     font-weight: 600;
     color: var(--text-strong);
+  }
+  .live {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: var(--radius-md);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--dur-ui) ease, transform var(--dur-fast) var(--ease-out);
+  }
+  .live:active {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .live:hover {
+      background: var(--accent-hover);
+    }
   }
   .chips {
     display: flex;

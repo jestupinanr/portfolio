@@ -2,6 +2,7 @@
   "title": "JLEG",
   "order": 0,
   "lede": "A landing page for JLEG, a pilot drop of gym wear sewn in Bogotá.",
+  "liveUrl": "https://jleg-web.vercel.app/",
   "meta": [
     {
       "label": "Company",
