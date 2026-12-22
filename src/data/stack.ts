@@ -80,17 +80,3 @@ export const stackCards: StackCard[] = [
     ],
   },
 ];
-
-// Project id -> stacks it uses. Becomes part of each project entry when the content collection lands.
-export const projectStacks: Record<string, StackKey[]> = {
-  dash: ['front', 'tool'],
-  bio: ['front'],
-  truf: ['front', 'back', 'data'],
-  winis: ['front'],
-  ebloqs: ['front'],
-  gws: ['front', 'back'],
-  admin: ['front', 'back'],
-  ai: ['front', 'back'],
-  brazil: ['front', 'back', 'data', 'tool'],
-  sdk: ['front', 'tool'],
-};

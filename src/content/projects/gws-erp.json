@@ -1,0 +1,99 @@
+{
+  "title": "GWS ERP",
+  "order": 8,
+  "lede": "An ERP for Global Wine.",
+  "meta": [
+    {
+      "label": "Company",
+      "value": "[Company / client]"
+    },
+    {
+      "label": "Role",
+      "value": "[Your role]"
+    },
+    {
+      "label": "When",
+      "value": "[YEAR]"
+    },
+    {
+      "label": "Team",
+      "value": "[Team size and your part]"
+    }
+  ],
+  "stack": [
+    {
+      "name": "React",
+      "icon": "siReact"
+    },
+    {
+      "name": "NestJS",
+      "icon": "siNestjs"
+    }
+  ],
+  "cardStack": [
+    {
+      "name": "React",
+      "icon": "siReact"
+    },
+    {
+      "name": "NestJS",
+      "icon": "siNestjs"
+    }
+  ],
+  "stacks": [
+    "front",
+    "back"
+  ],
+  "card": {
+    "badge": "Private",
+    "blurb": "ERP for Global Wine. [ONE-LINE RESULT]",
+    "alt": "GWS ERP billing dashboard"
+  },
+  "cover": {
+    "caption": "GWS ERP billing dashboard.",
+    "image": "../../assets/projects/gws-erp.webp",
+    "alt": "GWS ERP billing dashboard"
+  },
+  "result": {
+    "kind": "text",
+    "text": "[ONE-LINE RESULT]"
+  },
+  "problem": [
+    "[One sentence: what the client or team needed, and what made it hard.]",
+    "[2–3 sentences: who used it, what wasn't working before, and why it mattered to the business.]"
+  ],
+  "builtTitle": "What I built",
+  "built": [
+    {
+      "title": "React frontend",
+      "text": "[Which modules or screens you built]"
+    },
+    {
+      "title": "NestJS backend",
+      "text": "[Endpoints, business logic, integrations you built]"
+    },
+    {
+      "title": "[Another part you built]",
+      "text": "[Detail]"
+    },
+    {
+      "title": "[Another part you built]",
+      "text": "[Detail]"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    },
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    },
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    }
+  ],
+  "next": "ai-social-replies"
+}

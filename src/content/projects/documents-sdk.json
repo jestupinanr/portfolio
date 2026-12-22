@@ -1,0 +1,135 @@
+{
+  "title": "Documents SDK",
+  "order": 2,
+  "lede": "The SDK Unico’s clients use to capture identity documents. I didn’t build it from scratch: I made it faster, steadier and available in more places.",
+  "meta": [
+    {
+      "label": "Company",
+      "value": "Unico"
+    },
+    {
+      "label": "Role",
+      "value": "Software Engineer"
+    },
+    {
+      "label": "When",
+      "value": "2025 – 2026"
+    },
+    {
+      "label": "Team",
+      "value": "[Team size]"
+    }
+  ],
+  "stack": [
+    {
+      "name": "React",
+      "icon": "siReact"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "siTypescript"
+    },
+    {
+      "name": "Sentry",
+      "icon": "siSentry"
+    },
+    {
+      "name": "Mixpanel",
+      "icon": "siMixpanel"
+    },
+    {
+      "name": "LaunchDarkly"
+    }
+  ],
+  "cardStack": [
+    {
+      "name": "React",
+      "icon": "siReact"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "siTypescript"
+    },
+    {
+      "name": "Sentry",
+      "icon": "siSentry"
+    },
+    {
+      "name": "Mixpanel",
+      "icon": "siMixpanel"
+    }
+  ],
+  "stacks": [
+    "front",
+    "tool"
+  ],
+  "card": {
+    "badge": "Unico",
+    "blurb": "Identity document capture, made faster and available in more places.",
+    "diagramStat": {
+      "value": "10 s → ~5 s",
+      "label": "until the camera is ready"
+    }
+  },
+  "cover": {
+    "caption": "How the SDK reached more channels, step by step.",
+    "diagram": "sdk"
+  },
+  "result": {
+    "kind": "bars",
+    "subtitle": "Camera startup, before → after preloading",
+    "bars": [
+      {
+        "label": "Time until the camera is ready",
+        "from": 10,
+        "to": 5,
+        "prefix": "~",
+        "suffix": " s"
+      }
+    ],
+    "note": "Now 4.5–6 s, down from about 10 s.",
+    "tags": [
+      "Fewer errors",
+      "Better photo quality",
+      "More devices supported"
+    ]
+  },
+  "problem": [
+    "Opening the camera took about 10 seconds, and some devices couldn’t use the SDK at all.",
+    "[2–3 sentences: what that meant for the people verifying their identity, and for Unico’s clients.]"
+  ],
+  "builtTitle": "What I improved",
+  "built": [
+    {
+      "title": "A faster camera start",
+      "text": "Preloading the SDK cut camera startup from about 10 s to 4.5–6 s."
+    },
+    {
+      "title": "Fixes guided by data",
+      "text": "Mixpanel and Sentry showed where people failed. Errors went down, photo quality went up and more devices could use the SDK."
+    },
+    {
+      "title": "Better flows and compatibility",
+      "text": "Improved the capture flows, fixed errors and widened support across browsers and devices."
+    },
+    {
+      "title": "A careful rollout",
+      "text": "Helped drive a gradual rollout to WhatsApp, Facebook and Instagram, then other web apps and in-app browsers, watching adoption and conversion."
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Get the camera ready before it’s needed",
+      "text": "Loading the SDK ahead of time means the camera is ready when the person reaches that step. [Trade-off, e.g. what it costs to preload]"
+    },
+    {
+      "title": "Roll out one channel at a time",
+      "text": "Each channel went live step by step while we watched adoption and conversion. Conversion dipped slightly, within what the rollout plan expected."
+    },
+    {
+      "title": "Release behind feature flags",
+      "text": "LaunchDarkly flags let us turn changes on safely in each environment."
+    }
+  ],
+  "next": "biomedical-endowment"
+}

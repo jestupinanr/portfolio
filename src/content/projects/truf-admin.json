@@ -1,0 +1,106 @@
+{
+  "title": "TRUF Admin",
+  "order": 5,
+  "lede": "The admin panel behind the TRUF store: products, subscriptions and accounts.",
+  "meta": [
+    {
+      "label": "Company",
+      "value": "Antpack · client project"
+    },
+    {
+      "label": "Role",
+      "value": "Software Developer"
+    },
+    {
+      "label": "When",
+      "value": "[YEAR] · Antpack 2022 – 2024"
+    },
+    {
+      "label": "Team",
+      "value": "[Team size and your part]"
+    }
+  ],
+  "stack": [
+    {
+      "name": "React",
+      "icon": "siReact"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "siTypescript"
+    },
+    {
+      "name": "Node.js",
+      "icon": "siNodedotjs"
+    }
+  ],
+  "cardStack": [
+    {
+      "name": "React",
+      "icon": "siReact"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "siTypescript"
+    },
+    {
+      "name": "Node.js",
+      "icon": "siNodedotjs"
+    }
+  ],
+  "stacks": [
+    "front",
+    "back"
+  ],
+  "card": {
+    "blurb": "Admin panel for the TRUF store: products, subscriptions and accounts. [ONE-LINE RESULT]",
+    "alt": "TRUF Admin panel menu"
+  },
+  "cover": {
+    "caption": "The panel’s menu: content, calendar, coupons, inventory, metrics, orders, products, subscriptions and more.",
+    "image": "../../assets/projects/truf-admin.webp",
+    "alt": "TRUF Admin panel menu"
+  },
+  "result": {
+    "kind": "text",
+    "text": "[ONE-LINE RESULT, e.g. what the TRUF team could now manage on its own.]"
+  },
+  "problem": [
+    "[One sentence: what the client or team needed, and what made it hard.]",
+    "[2–3 sentences: who used it, what wasn't working before, and why it mattered to the business.]"
+  ],
+  "builtTitle": "What I built",
+  "built": [
+    {
+      "title": "Products and inventory",
+      "text": "Managing the store’s products and inventory from one place."
+    },
+    {
+      "title": "Subscriptions and accounts",
+      "text": "Tools to manage customer subscriptions, profiles and user accounts."
+    },
+    {
+      "title": "Orders, coupons and metrics",
+      "text": "Orders, coupons, reports and a metrics view for the business."
+    },
+    {
+      "title": "[Another part you built]",
+      "text": "[Detail]"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    },
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    },
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    }
+  ],
+  "next": "winis"
+}

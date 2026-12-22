@@ -1,0 +1,122 @@
+{
+  "title": "Client Portal · Brazil",
+  "order": 1,
+  "lede": "Unico’s most used client dashboard. I didn’t start it: I added new tools and made its code easier to grow.",
+  "meta": [
+    {
+      "label": "Company",
+      "value": "Unico"
+    },
+    {
+      "label": "Role",
+      "value": "Software Engineer"
+    },
+    {
+      "label": "When",
+      "value": "2025 – 2026"
+    },
+    {
+      "label": "Team",
+      "value": "2 FE, 2 BE, data, UX, PM and a tech lead"
+    }
+  ],
+  "stack": [
+    {
+      "name": "React",
+      "icon": "siReact"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "siTypescript"
+    },
+    {
+      "name": "Go",
+      "icon": "siGo"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "siPostgresql"
+    },
+    {
+      "name": "LaunchDarkly"
+    }
+  ],
+  "cardStack": [
+    {
+      "name": "React",
+      "icon": "siReact"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "siTypescript"
+    },
+    {
+      "name": "Go",
+      "icon": "siGo"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "siPostgresql"
+    }
+  ],
+  "stacks": [
+    "front",
+    "back",
+    "data",
+    "tool"
+  ],
+  "card": {
+    "badge": "Unico",
+    "blurb": "Unico’s most used client dashboard: new tools and a cleaner architecture.",
+    "diagramStat": {
+      "value": "1 → 7+",
+      "label": "contexts, one job each"
+    }
+  },
+  "cover": {
+    "caption": "The architecture change, before and after.",
+    "diagram": "brazil"
+  },
+  "result": {
+    "kind": "text",
+    "text": "One global context split into 7+ focused contexts, planned, documented and delivered without stopping other work."
+  },
+  "problem": [
+    "Everything lived in one global context, and the team couldn’t change the language or the framework.",
+    "[2–3 sentences: what that made hard day to day, e.g. adding features or finding bugs.]"
+  ],
+  "builtTitle": "What I improved",
+  "built": [
+    {
+      "title": "Architecture refactor",
+      "text": "Split one global context into 7+ focused contexts with Clean Architecture, from planning to delivery."
+    },
+    {
+      "title": "Webhooks configuration panel",
+      "text": "The interface where clients choose the response type, add the URL and fill in the other webhook fields."
+    },
+    {
+      "title": "Validation creation",
+      "text": "Changes to how clients create validations in the dashboard."
+    },
+    {
+      "title": "Backend in Go",
+      "text": "Endpoints for per-country configuration and webhook configuration, with the PostgreSQL migration for the country settings."
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Split responsibilities instead of rewriting",
+      "text": "We couldn’t change the language or the framework, so I split the app’s responsibilities into smaller contexts instead of starting over."
+    },
+    {
+      "title": "A written plan before the code",
+      "text": "I documented the change and planned it from start to finish, with tasks, times and no impact on other work, so the tech lead could approve it."
+    },
+    {
+      "title": "Release behind feature flags",
+      "text": "LaunchDarkly flags let us turn features on safely in each environment."
+    }
+  ],
+  "next": "documents-sdk"
+}

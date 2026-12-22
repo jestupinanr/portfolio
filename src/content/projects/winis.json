@@ -1,0 +1,103 @@
+{
+  "title": "WINIS",
+  "order": 6,
+  "lede": "A tower-building game for a candy brand, played in the browser.",
+  "meta": [
+    {
+      "label": "Company",
+      "value": "Antpack · candy brand client"
+    },
+    {
+      "label": "Role",
+      "value": "Software Developer"
+    },
+    {
+      "label": "When",
+      "value": "[YEAR]"
+    },
+    {
+      "label": "Team",
+      "value": "[Team size] · I built the whole frontend"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Next.js",
+      "icon": "siNextdotjs"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "siTypescript"
+    },
+    {
+      "name": "Phaser"
+    }
+  ],
+  "cardStack": [
+    {
+      "name": "Next.js",
+      "icon": "siNextdotjs"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "siTypescript"
+    },
+    {
+      "name": "Phaser"
+    }
+  ],
+  "stacks": [
+    "front"
+  ],
+  "card": {
+    "blurb": "Browser tower-building game. [ONE-LINE RESULT]",
+    "alt": "WINIS tower-building game in the browser"
+  },
+  "cover": {
+    "caption": "[Caption, e.g. link to play it]",
+    "image": "../../assets/projects/winis.webp",
+    "alt": "WINIS tower-building game in the browser"
+  },
+  "result": {
+    "kind": "text",
+    "text": "[ONE-LINE RESULT]"
+  },
+  "problem": [
+    "[One sentence: what the client or team needed, and what made it hard.]",
+    "[2–3 sentences: who used it, what wasn't working before, and why it mattered to the business.]"
+  ],
+  "builtTitle": "What I built",
+  "built": [
+    {
+      "title": "Game built with Phaser",
+      "text": "[What you built with Phaser: the game loop, physics, levels…]"
+    },
+    {
+      "title": "The whole frontend",
+      "text": "I built the full frontend of the game for the candy company, in Next.js and TypeScript."
+    },
+    {
+      "title": "[Another part you built]",
+      "text": "[Detail]"
+    },
+    {
+      "title": "[Another part you built]",
+      "text": "[Detail]"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    },
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    },
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    }
+  ],
+  "next": "ebloqs"
+}

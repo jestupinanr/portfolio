@@ -1,0 +1,97 @@
+{
+  "title": "EBLOQS",
+  "order": 7,
+  "lede": "A landing page for an investment app.",
+  "meta": [
+    {
+      "label": "Company",
+      "value": "[Company / client]"
+    },
+    {
+      "label": "Role",
+      "value": "[Your role]"
+    },
+    {
+      "label": "When",
+      "value": "[YEAR]"
+    },
+    {
+      "label": "Team",
+      "value": "[Team size and your part]"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Next.js",
+      "icon": "siNextdotjs"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "siTypescript"
+    }
+  ],
+  "cardStack": [
+    {
+      "name": "Next.js",
+      "icon": "siNextdotjs"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "siTypescript"
+    }
+  ],
+  "stacks": [
+    "front"
+  ],
+  "card": {
+    "blurb": "Landing page for an investment app. [ONE-LINE RESULT]",
+    "alt": "EBLOQS landing page for the investment app"
+  },
+  "cover": {
+    "caption": "[Caption]",
+    "image": "../../assets/projects/ebloqs.webp",
+    "alt": "EBLOQS landing page for the investment app"
+  },
+  "result": {
+    "kind": "text",
+    "text": "[ONE-LINE RESULT]"
+  },
+  "problem": [
+    "[One sentence: what the client or team needed, and what made it hard.]",
+    "[2–3 sentences: who used it, what wasn't working before, and why it mattered to the business.]"
+  ],
+  "builtTitle": "What I built",
+  "built": [
+    {
+      "title": "Landing page in Next.js",
+      "text": "[What the page had to do: explain the app, capture sign-ups…]"
+    },
+    {
+      "title": "[Another part you built]",
+      "text": "[Detail]"
+    },
+    {
+      "title": "[Another part you built]",
+      "text": "[Detail]"
+    },
+    {
+      "title": "[Another part you built]",
+      "text": "[Detail]"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    },
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    },
+    {
+      "title": "[Decision, e.g. why this framework]",
+      "text": "[What you chose, the trade-off, and why it was the right call.]"
+    }
+  ],
+  "next": "gws-erp"
+}
