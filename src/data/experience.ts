@@ -37,7 +37,7 @@ export const experienceEntries: ExperienceEntry[] = [
           'Created GitHub Actions pipelines for code quality, security vulnerabilities and file size checks, and deployments to DEV, UAT and production.',
           'Led a frontend architecture refactor of the most-used client portal (7 focused state modules, legacy code removed).',
           'Cut camera startup in the identity verification flow from ~10s to 4.5–6s on most tested devices.',
-          'Mentored and onboarded every new engineer on the team.',
+          'Helped new teammates get started, from setting up the project to their first production release.',
         ],
       },
       {

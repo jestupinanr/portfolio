@@ -31,7 +31,7 @@ export const es: Record<string, string> = {
   "Created GitHub Actions pipelines for code quality, security vulnerabilities and file size checks, and deployments to DEV, UAT and production.": "Creé pipelines de GitHub Actions para calidad de código, vulnerabilidades de seguridad y tamaño de archivos, y despliegues a DEV, UAT y producción.",
   "Led a frontend architecture refactor of the most-used client portal (7 focused state modules, legacy code removed).": "Lideré un refactor de la arquitectura frontend del portal de clientes más usado (7 módulos de estado enfocados, código legado eliminado).",
   "Cut camera startup in the identity verification flow from ~10s to 4.5–6s on most tested devices.": "Reduje el arranque de la cámara en el flujo de verificación de identidad de ~10 s a 4,5–6 s en la mayoría de dispositivos probados.",
-  "Mentored and onboarded every new engineer on the team.": "Hice mentoría e incorporé a cada nuevo ingeniero del equipo.",
+  "Helped new teammates get started, from setting up the project to their first production release.": "Ayudé a los nuevos compañeros a arrancar, desde configurar el proyecto hasta su primer lanzamiento a producción.",
   "Frontend Engineer": "Ingeniero Frontend",
   "Jul 2024 – May 2025": "Jul 2024 – May 2025",
   "Migrated Dashboard 3.0 (client dashboard for Mexico) from React to Next.js, doing about 80–90% of the implementation.": "Migré Dashboard 3.0 (dashboard de clientes para México) de React a Next.js, haciendo cerca del 80–90% de la implementación.",
