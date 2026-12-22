@@ -5,19 +5,15 @@
   "meta": [
     {
       "label": "Company",
-      "value": "[Company / client]"
+      "value": "EBLOQS"
     },
     {
       "label": "Role",
-      "value": "[Your role]"
+      "value": "Design and frontend development"
     },
     {
       "label": "When",
-      "value": "[YEAR]"
-    },
-    {
-      "label": "Team",
-      "value": "[Team size and your part]"
+      "value": "2023"
     }
   ],
   "stack": [
@@ -44,54 +40,31 @@
     "front"
   ],
   "card": {
-    "blurb": "Landing page for an investment app. [ONE-LINE RESULT]",
+    "blurb": "Landing page for an investment app.",
     "alt": "EBLOQS landing page for the investment app"
   },
   "cover": {
-    "caption": "[Caption]",
     "image": "../../assets/projects/ebloqs.webp",
     "alt": "EBLOQS landing page for the investment app"
   },
   "result": {
     "kind": "text",
-    "text": "[ONE-LINE RESULT]"
+    "text": "A one-page website presenting the company."
   },
   "problem": [
-    "[One sentence: what the client or team needed, and what made it hard.]",
-    "[2–3 sentences: who used it, what wasn't working before, and why it mattered to the business.]"
+    "The company had no website."
   ],
   "builtTitle": "What I built",
   "built": [
     {
       "title": "Landing page in Next.js",
-      "text": "[What the page had to do: explain the app, capture sign-ups…]"
+      "text": "Present the company's information clearly on a single page."
     },
     {
-      "title": "[Another part you built]",
-      "text": "[Detail]"
-    },
-    {
-      "title": "[Another part you built]",
-      "text": "[Detail]"
-    },
-    {
-      "title": "[Another part you built]",
-      "text": "[Detail]"
+      "title": "Design and development",
+      "text": "I designed the page and built it."
     }
   ],
-  "decisions": [
-    {
-      "title": "[Decision, e.g. why this framework]",
-      "text": "[What you chose, the trade-off, and why it was the right call.]"
-    },
-    {
-      "title": "[Decision, e.g. why this framework]",
-      "text": "[What you chose, the trade-off, and why it was the right call.]"
-    },
-    {
-      "title": "[Decision, e.g. why this framework]",
-      "text": "[What you chose, the trade-off, and why it was the right call.]"
-    }
-  ],
+  "decisions": [],
   "next": "gws-erp"
 }

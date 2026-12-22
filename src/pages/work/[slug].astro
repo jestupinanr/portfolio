@@ -29,11 +29,12 @@ const bars =
       })
     : [];
 
+const hasDecisions = d.decisions.length > 0;
 const toc = [
   { id: 'result', label: 'Result' },
   { id: 'problem', label: 'Problem' },
   { id: 'built', label: 'Built' },
-  { id: 'decisions', label: 'Decisions' },
+  ...(hasDecisions ? [{ id: 'decisions', label: 'Decisions' }] : []),
 ];
 const icon = (name?: string) => (name ? (simpleIcons as any)[name] : null);
 ---
@@ -165,6 +166,7 @@ const icon = (name?: string) => (name ? (simpleIcons as any)[name] : null);
     </Panel>
 
     <!-- KEY DECISIONS -->
+    {hasDecisions && (
     <Panel id="decisions" tone="surface" label="Key decisions">
       <div class="inner">
         <div class="stackcol">
@@ -180,6 +182,7 @@ const icon = (name?: string) => (name ? (simpleIcons as any)[name] : null);
         </div>
       </div>
     </Panel>
+    )}
 
     <!-- NEXT PROJECT -->
     <Panel id="next" tone="surface-2" label="Next project">

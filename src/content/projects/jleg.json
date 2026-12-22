@@ -10,15 +10,15 @@
     },
     {
       "label": "Role",
-      "value": "[Your role]"
+      "value": "Design and development"
     },
     {
       "label": "When",
-      "value": "[YEAR]"
+      "value": "2026"
     },
     {
       "label": "Team",
-      "value": "[Solo / team size]"
+      "value": "Solo project"
     }
   ],
   "stack": [
@@ -27,13 +27,34 @@
       "icon": "siNextdotjs"
     },
     {
-      "name": "[Other tech]"
+      "name": "Three.js",
+      "icon": "siThreedotjs"
+    },
+    {
+      "name": "GSAP",
+      "icon": "siGreensock"
+    },
+    {
+      "name": "Claude Code",
+      "icon": "siClaude"
+    },
+    {
+      "name": "Gemini",
+      "icon": "siGooglegemini"
     }
   ],
   "cardStack": [
     {
       "name": "Next.js",
       "icon": "siNextdotjs"
+    },
+    {
+      "name": "Three.js",
+      "icon": "siThreedotjs"
+    },
+    {
+      "name": "GSAP",
+      "icon": "siGreensock"
     }
   ],
   "stacks": [
@@ -41,21 +62,20 @@
   ],
   "card": {
     "badge": "Personal",
-    "blurb": "Landing page for a pilot gym wear drop made in Bogotá, with a product you can rotate. [ONE-LINE RESULT]",
+    "blurb": "Interactive landing page to present JLEG's first drop, with garments you can rotate in 3D.",
     "alt": "JLEG landing page with a rotating compression shirt"
   },
   "cover": {
-    "caption": "JLEG home: the product viewer and its color options.",
+    "caption": "JLEG home: the product viewer and its color options. Gallery images are AI-generated concept visuals.",
     "image": "../../assets/projects/jleg.png",
     "alt": "JLEG landing page with a rotating compression shirt"
   },
   "result": {
     "kind": "text",
-    "text": "[ONE-LINE RESULT]"
+    "text": "In progress. An interactive landing page to present JLEG's first drop."
   },
   "problem": [
-    "[One sentence: what the drop needed from its site, and what made it hard.]",
-    "[2–3 sentences: who the page is for, what it had to help them do, and why it mattered.]"
+    "A new gym clothing brand needed a way to show its first drop in detail. Product photos alone don't show how a garment is cut and built, so the page lets people explore each piece in 3D and follow its construction as they scroll."
   ],
   "builtTitle": "What I built",
   "built": [
@@ -72,18 +92,18 @@
       "text": "A single landing page for men, women and the baggy jogger, with the process from fabrics to prototype to inventory."
     },
     {
-      "title": "[Another part you built]",
-      "text": "[Detail]"
+      "title": "AI concept imagery",
+      "text": "Product visuals created with Gemini for the drop gallery."
     }
   ],
   "decisions": [
     {
-      "title": "[Decision, e.g. why Next.js]",
-      "text": "[What you chose, the trade-off, and why it was the right call.]"
+      "title": "Next.js as the base",
+      "text": "A familiar, production-ready framework let me put the effort into the 3D scene and animations instead of setup."
     },
     {
-      "title": "[Decision, e.g. reserve through a chat message instead of a checkout]",
-      "text": "[What you chose, the trade-off, and why it was the right call.]"
+      "title": "3D garments instead of static photos",
+      "text": "It costs more performance work, but it lets people rotate the product, change colors and see details a photo can't show."
     }
   ],
   "next": "dashboard-3"

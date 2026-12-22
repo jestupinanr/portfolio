@@ -6,7 +6,7 @@
   "meta": [
     {
       "label": "Client",
-      "value": "Biomedical Endowment"
+      "value": "A medical equipment and spare parts company"
     },
     {
       "label": "Role",
@@ -14,11 +14,11 @@
     },
     {
       "label": "When",
-      "value": "[YEAR]"
+      "value": "2026"
     },
     {
       "label": "Team",
-      "value": "[Solo / team size]"
+      "value": "Solo project. Design, photography and development"
     }
   ],
   "stack": [
@@ -48,11 +48,10 @@
   },
   "result": {
     "kind": "text",
-    "text": "[ONE-LINE RESULT, e.g. what the site now lets the company or its clients do.]"
+    "text": "A website where clients browse products and company information, and send purchase requests straight to WhatsApp."
   },
   "problem": [
-    "[One sentence: what the client or team needed, and what made it hard.]",
-    "[2–3 sentences: who used it, what wasn't working before, and why it mattered to the business.]"
+    "The company had no website and needed a way to show its products to clients."
   ],
   "builtTitle": "What I built",
   "built": [
@@ -62,29 +61,29 @@
     },
     {
       "title": "Built with Next.js",
-      "text": "[How you used Next.js here: rendering, routing, images, SEO…]"
+      "text": "Server-side rendering to load products from the server, lazy loading, and a clear folder structure and architecture."
     },
     {
-      "title": "[Another part you built]",
-      "text": "[Detail]"
+      "title": "Product photography",
+      "text": "Shot and edited the photos so every product shares the same visual style."
     },
     {
-      "title": "[Another part you built]",
-      "text": "[Detail]"
+      "title": "WhatsApp purchase flow",
+      "text": "Clients who want to buy are sent directly to a WhatsApp conversation."
     }
   ],
   "decisions": [
     {
-      "title": "[Decision, e.g. why this framework]",
-      "text": "[What you chose, the trade-off, and why it was the right call.]"
+      "title": "Consistent photos",
+      "text": "Editing all images to one style made the catalog look professional."
     },
     {
-      "title": "[Decision, e.g. why this framework]",
-      "text": "[What you chose, the trade-off, and why it was the right call.]"
+      "title": "More images, less text",
+      "text": "Clients understand equipment faster by seeing it."
     },
     {
-      "title": "[Decision, e.g. why this framework]",
-      "text": "[What you chose, the trade-off, and why it was the right call.]"
+      "title": "Subtle animations",
+      "text": "Smooth motion made the site feel dynamic without distracting from the products."
     }
   ],
   "next": "truf"
