@@ -48,10 +48,12 @@ const ogImage = new URL(bannerPhoto.src, Astro.url).toString();
 			import { initLang } from '../scripts/lang';
 			import { initTheme } from '../scripts/theme';
 			import { initPanels } from '../scripts/panels';
+			import { initSmoothScroll } from '../scripts/smooth-scroll';
 			initDock();
 			initLang();
 			initTheme();
 			initPanels();
+			initSmoothScroll();
 		</script>
 	</body>
 </html>
