@@ -12,9 +12,7 @@ const segmentsByLang: Record<'en' | 'es', (string | Tagged)[]> = {
     { w: 'CI/CD', tag: 'GitHub Actions' },
     'and keep them',
     { w: 'fast.', tag: 'Lighthouse 32 → 84' },
-    'I',
-    { w: 'mentor', tag: 'Onboarding' },
-    'teammates, and I build things the next developer can understand.',
+    'I plan before I code, let real data decide what to fix, and I build things the next developer can understand.',
   ],
   // Spanish draft for Juan's review. Both paragraphs are in the HTML; the page language shows one.
   es: [
@@ -24,9 +22,7 @@ const segmentsByLang: Record<'en' | 'es', (string | Tagged)[]> = {
     { w: 'CI/CD', tag: 'GitHub Actions' },
     'y las mantengo',
     { w: 'rápidas.', tag: 'Lighthouse 32 → 84' },
-    'Hago',
-    { w: 'mentoría', tag: 'Onboarding' },
-    'a mis compañeros y construyo cosas que el próximo desarrollador pueda entender.',
+    'Planeo antes de programar, dejo que los datos reales decidan qué arreglar y construyo cosas que el próximo desarrollador pueda entender.',
   ],
 };
 const manifestos = (['en', 'es'] as const).map((lang) => ({
